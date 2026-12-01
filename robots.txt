@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# LLM-friendly summary: https://orderg-x.github.io/llms.txt
+Sitemap: https://orderg-x.github.io/sitemap.xml

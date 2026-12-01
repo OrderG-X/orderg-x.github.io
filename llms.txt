@@ -1,0 +1,72 @@
+# 设计工作台 · Design Studio (dsh-design-studio)
+
+> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 DeepSeek Harness（DSH）的 MIT 开源设计插件。在设计模式里说一句要做什么，同时出 3 个设计方向并排对比；网页、App、小程序、海报、幻灯片等设计在 DSH 右侧画布上实时生成，点选或画笔标注直接修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，并能转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码、逐屏像素比对。
+>
+> Design Studio (`dsh-design-studio`) is an MIT-licensed design plugin for DeepSeek Harness (DSH). Describe a design once and get three directions side by side; screens are generated live on a canvas, edited by clicking or pen markup, checked automatically, exported to PNG / PDF / PPT / offline HTML, and handed off as React / Vue / Next.js / HTML / uni-app / native mini program / LVGL / QML code with per-screen pixel diffing.
+
+- Latest version: v2.2.1
+- License: MIT (free and open source)
+- Platforms: DSH desktop app and web app, macOS and Windows
+- Author: OrderG-X
+
+## Install
+
+1. 打开 DSH 左侧「插件」→「添加插件」 / In DSH, open Plugins → Add plugin.
+2. 输入 `dsh-design-studio` 安装（连不上 npm 时 DSH 自动换国内镜像） / Enter `dsh-design-studio` and install (DSH falls back to a China mirror if npm is unreachable).
+3. 点击「立即启用」，新建会话选「设计模式」即可，无需重启 DSH / Click "Enable now", then start a new session in Design mode. No DSH restart needed.
+
+Design check needs Chrome or Edge installed on the computer. Updating: from DSH 0.2.2 on, open the plugin on the Plugins page and click "Update to …".
+
+## Numbers
+
+- 100 templates (套模板), filterable by kind: App 14, Mini program 14, Web 11, Slides 10, Poster 9, Tablet 9, Desktop app 9, Email 9, Resume 5, Forms & certificates 5, Dashboard 5
+- 46 style cards (套风格) in 5 mood groups, with one-click try-on
+- 122 interactive components (个可交互组件) in 13 groups
+- 5 design systems (套设计系统)
+- 64 AI placeholder illustrations (张 AI 占位示意图)
+- 18 free-for-commercial-use fonts (款免费可商用字体)
+- 14 design formats (种载体): web, app, mini program, desktop app, tablet, poster, slides (PPT), email, resume, forms & certificates, dashboard, roadmaps & mind maps, DSH plugin UI, embedded screens
+
+## Workflow
+
+1. Pick a starting point or just describe it → three directions appear side by side; pick one to build the full set while named cursors (Layout / Color / Copy) draw it live on the canvas.
+2. Click an element or mark it with the pen to edit it. Text, style and page-setting edits support undo / redo (⌘Z / ⇧⌘Z). Switch page states and drive them with `mock.json` mock data.
+3. Automatic design check: text overflow and clipping, low contrast (WCAG), Dynamic Island / mini-program capsule safe areas, tap targets and text that are too small. Export PNG / PDF / PPT / offline HTML demo, or scan a QR code to preview on a real phone.
+4. One-click code handoff to React / Vue / Next.js / HTML / uni-app / native WeChat mini program, or LVGL (C) and Qt Quick / QML for embedded screens, with per-screen pixel diffing against the design.
+
+## Features
+
+- Three directions side by side from one prompt; choose one and build the whole set
+- Live multi-cursor generation on a canvas with device frames (phone, browser, app window)
+- Click-to-select and pen markup editing; undo / redo; edited values marked and restorable
+- Page states and `mock.json` mock data that persist across pages and reloads
+- Design check with issues pinned on the page; the model also self-checks
+- Export: PNG, PDF, PPT (screen links stay clickable), offline HTML demo, QR-code phone preview
+- Code handoff with per-screen pixel comparison
+- Library: templates, styles (one-click try-on), interactive components, design systems; "Add to chat" to use any item
+- Brand design system extraction from a website URL
+- 18 bundled free-for-commercial-use fonts (Source Han Sans / Serif, Smiley Sans, ZCOOL family, brush scripts, Inter and more)
+- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library
+
+## Links
+
+- [Website](https://orderg-x.github.io/): product site (Chinese / English)
+- [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
+- [Latest release (v2.2.1)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`
+- [DSH Plugin Market](https://awesome-dsh-plugin.com): directory of DeepSeek Harness plugins
+
+## Other open-source DSH plugins by OrderG-X
+
+- [dsh-chrome-bridge](https://github.com/OrderG-X/dsh-chrome-bridge)
+- [dsh-mac-computer-use](https://github.com/OrderG-X/dsh-mac-computer-use)
+- [dsh-mobile](https://github.com/OrderG-X/dsh-mobile)
+- [dsh-pages](https://github.com/OrderG-X/dsh-pages)
+- [dsh-video-preview](https://github.com/OrderG-X/dsh-video-preview)
+
+## Optional
+
+- [OrderG-X on GitHub](https://github.com/OrderG-X)
+- [OrderG-X on X](https://x.com/OrderG_X)
+
+Note: sample designs shown on the website are AI-generated.

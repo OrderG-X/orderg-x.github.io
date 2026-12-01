@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>设计工作台 · Design Studio — DeepSeek Harness 开源设计插件</title>
+  <meta name="description" content="设计工作台（dsh-design-studio）是 DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片在画布上实时生成；点选修改，一键导出 PNG / PDF / PPT，转成 React / Vue / Next.js / uni-app 代码。内置 100 套模板、46 套风格、122 个可交互组件。">
+  <meta name="keywords" content="设计工作台, Design Studio, dsh-design-studio, DeepSeek Harness, DSH 插件, AI 设计, AI UI 设计, 设计转代码, 小程序设计, App 设计, 网页设计, 海报设计, 幻灯片, 数据大屏, 简历模板, LVGL, QML, uni-app, React, Vue, Next.js">
+  <meta name="author" content="OrderG-X">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://orderg-x.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="https://orderg-x.github.io/llms.txt">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="设计工作台 · Design Studio">
+  <meta property="og:url" content="https://orderg-x.github.io/">
+  <meta property="og:title" content="设计工作台 · Design Studio — 说一句话，三个设计方向并排长出来">
+  <meta property="og:description" content="DeepSeek Harness 的开源设计插件：画布实时生成网页、App、小程序、海报和幻灯片，点哪改哪，一键导出，直接转成代码。">
+  <meta property="og:image" content="https://orderg-x.github.io/assets/hero.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1002">
+  <meta property="og:image:alt" content="设计工作台画布：同一个需求并排出三个设计方向">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@OrderG_X">
+  <meta name="twitter:title" content="设计工作台 · Design Studio for DeepSeek Harness">
+  <meta name="twitter:description" content="说一句话，三个设计方向并排长出来。100 套模板、46 套风格、122 个组件，一键导出、转成代码。MIT 开源。">
+  <meta name="twitter:image" content="https://orderg-x.github.io/assets/hero.jpg">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('dsh-site-theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        var q = /[?&]lang=(en|zh)\b/.exec(location.search);
+        var l = q ? q[1] : localStorage.getItem('dsh-site-lang');
+        if (l === 'en') {
+          d.setAttribute('lang', 'en');
+          d.classList.add('i18n-pending');
+          setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://orderg-x.github.io/#software",
+        "name": "设计工作台 · Design Studio",
+        "alternateName": ["dsh-design-studio", "DSH Design Studio", "设计工作台"],
+        "description": "DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片等在画布上实时生成；点选或画笔标注修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码并逐屏像素比对。",
+        "url": "https://orderg-x.github.io/",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "DeepSeek Harness (DSH) plugin",
+        "operatingSystem": "macOS, Windows",
+        "softwareVersion": "2.2.1",
+        "downloadUrl": "https://www.npmjs.com/package/dsh-design-studio",
+        "installUrl": "https://www.npmjs.com/package/dsh-design-studio",
+        "releaseNotes": "https://github.com/OrderG-X/dsh-design-studio/releases/latest",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "inLanguage": ["zh-CN", "en"],
+        "image": "https://orderg-x.github.io/assets/hero.jpg",
+        "screenshot": [
+          "https://orderg-x.github.io/assets/hero.jpg",
+          "https://orderg-x.github.io/assets/templates-100.jpg",
+          "https://orderg-x.github.io/assets/new-kinds.jpg",
+          "https://orderg-x.github.io/assets/styles-46.jpg",
+          "https://orderg-x.github.io/assets/components-122.jpg",
+          "https://orderg-x.github.io/assets/try-style.jpg",
+          "https://orderg-x.github.io/assets/showcase.jpg"
+        ],
+        "featureList": [
+          "一句话同时出 3 个设计方向并排对比",
+          "实时多光标（排版 / 配色 / 文案）在画布上生成界面",
+          "点选元素、画笔标注直接修改，撤销重做",
+          "状态切换与 mock.json 模拟数据",
+          "设计检查：文字溢出、对比度、灵动岛与小程序胶囊安全区",
+          "导出 PNG / PDF / PPT / 离线 HTML 演示，扫码真机预览",
+          "转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码，逐屏像素比对",
+          "100 套模板、46 套风格、122 个可交互组件、5 套设计系统、18 款免费可商用字体、64 张 AI 占位示意图",
+          "14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图、DSH 插件、嵌入式小屏"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Organization",
+          "name": "OrderG-X",
+          "url": "https://github.com/OrderG-X",
+          "sameAs": ["https://x.com/OrderG_X"]
+        },
+        "sameAs": [
+          "https://github.com/OrderG-X/dsh-design-studio",
+          "https://www.npmjs.com/package/dsh-design-studio"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://orderg-x.github.io/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "设计工作台是什么？", "acceptedAnswer": { "@type": "Answer", "text": "设计工作台（包名 dsh-design-studio）是 DeepSeek Harness（DSH）的 MIT 开源设计插件。在设计模式里说一句要做什么，网页、App、小程序、海报、幻灯片等设计会在右侧画布上实时生成，可以点选修改、导出图片和文档，或转成前端代码。" } },
+          { "@type": "Question", "name": "要付费吗？", "acceptedAnswer": { "@type": "Answer", "text": "插件本身 MIT 开源、免费使用，源码在 GitHub。生成设计时用的是你在 DSH 里配置的模型。" } },
+          { "@type": "Question", "name": "支持哪些系统？", "acceptedAnswer": { "@type": "Answer", "text": "Mac 和 Windows 上的 DSH 桌面版、网页版都能用，装好不用重启 DSH。「设计检查」需要电脑上装有 Chrome 或 Edge。" } },
+          { "@type": "Question", "name": "能做哪些类型的设计？", "acceptedAnswer": { "@type": "Answer", "text": "共 14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图，以及 DSH 插件界面和嵌入式小屏。" } },
+          { "@type": "Question", "name": "能转成什么代码？", "acceptedAnswer": { "@type": "Answer", "text": "React、Vue、Next.js、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。" } },
+          { "@type": "Question", "name": "安装时连不上 npm 怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "DSH 会自动换用国内镜像，照常输入包名 dsh-design-studio 安装即可。" } },
+          { "@type": "Question", "name": "怎么更新到新版本？", "acceptedAnswer": { "@type": "Answer", "text": "DSH 0.2.2 起，在「插件」页点开设计工作台，点「更新到 …」即可。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="设计工作台 · Design Studio" data-i18n-attr="aria-label:brand.aria">
+        <img src="assets/favicon.svg" width="28" height="28" alt="">
+        <span class="brand-name" data-i18n="brand.name">设计工作台</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航" data-i18n-attr="aria-label:nav.aria">
+        <a href="#gallery" data-i18n="nav.gallery">画廊</a>
+        <a href="#workflow" data-i18n="nav.workflow">流程</a>
+        <a href="#features" data-i18n="nav.features">功能</a>
+        <a href="#install" data-i18n="nav.install">安装</a>
+        <a href="#faq" data-i18n="nav.faq">问答</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn lang-btn" type="button" id="langToggle" aria-label="Switch to English" data-i18n-attr="aria-label:lang.aria">
+          <span class="lang-label" data-i18n="lang.label">EN</span>
+        </button>
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="切换浅色 / 深色" data-i18n-attr="aria-label:theme.aria">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="gh-btn" href="https://github.com/OrderG-X/dsh-design-studio" target="_blank" rel="noopener" aria-label="GitHub 星标" data-i18n-attr="aria-label:gh.aria">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span class="gh-star" aria-hidden="true">★</span>
+          <span data-stars>197+</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">DSH 插件 · v2.2.1 · MIT 开源</span>
+          </p>
+          <h1 id="hero-title" class="hero-title" data-i18n="hero.title">说一句话，<br>三个设计方向<br>并排长出来</h1>
+          <p class="hero-lead" data-i18n="hero.lead">设计工作台是 DeepSeek Harness（DSH）的开源设计插件。网页、App、小程序、海报、幻灯片在画布上一屏屏实时生成——点哪改哪，一键导出，直接转成代码。</p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#install">
+              <span data-i18n="hero.ctaInstall">安装插件</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v9M4 8.5 8 12.5l4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/OrderG-X/dsh-design-studio" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+              <span class="btn-count"><span aria-hidden="true">★</span> <span data-stars>197+</span></span>
+            </a>
+          </div>
+
+          <div class="install-pill" role="group" aria-label="包名" data-i18n-attr="aria-label:pill.aria">
+            <span class="pill-label" data-i18n="pill.label">在 DSH「添加插件」中输入</span>
+            <span class="pill-field">
+              <code class="pill-code">dsh-design-studio</code>
+              <button class="copy-btn" type="button" data-copy="dsh-design-studio">
+                <svg class="i-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.2" y="5.2" width="8.3" height="8.3" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 3.2A1.7 1.7 0 0 0 9 2.5H4.2a1.7 1.7 0 0 0-1.7 1.7V9a1.7 1.7 0 0 0 .7 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <svg class="i-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="copy.label">复制</span>
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="seg" role="group" aria-label="切换预览" data-i18n-attr="aria-label:hero.viewAria">
+            <button type="button" class="seg-btn is-active" data-hero-view="shot" aria-pressed="true" data-i18n="hero.viewShot">画布截图</button>
+            <button type="button" class="seg-btn" data-hero-view="demo" aria-pressed="false" data-i18n="hero.viewDemo">完整演示 GIF</button>
+          </div>
+          <div class="media-frame" data-view="shot">
+            <button class="zoom media-shot" type="button" data-zoom data-zoom-group="hero" data-zoom-src="assets/hero.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/hero.jpg" width="1080" height="1002" fetchpriority="high" decoding="async"
+                   alt="设计工作台画布：同一个健身 App 需求并排出 A/B/C 三个方向，排版、配色、文案三个光标正在画第三屏"
+                   data-i18n-attr="alt:hero.altShot">
+            </button>
+            <div class="media-demo">
+              <img data-src="assets/demo.gif" width="860" height="513" decoding="async"
+                   alt="完整演示：一句话出三个方向，挑一个做全套，点一下就改"
+                   data-i18n-attr="alt:hero.altDemo">
+              <div class="media-loading" role="status">
+                <span class="spinner" aria-hidden="true"></span>
+                <span data-i18n="hero.loading">正在加载演示（5.3 MB）…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="数量" data-i18n-attr="aria-label:stats.aria">
+      <div class="container">
+        <dl class="stats-grid">
+          <div class="stat"><dt class="stat-num">100</dt><dd class="stat-label" data-i18n="stats.templates">套模板</dd></div>
+          <div class="stat"><dt class="stat-num">46</dt><dd class="stat-label" data-i18n="stats.styles">套风格</dd></div>
+          <div class="stat"><dt class="stat-num">122</dt><dd class="stat-label" data-i18n="stats.components">个可交互组件</dd></div>
+          <div class="stat"><dt class="stat-num">14</dt><dd class="stat-label" data-i18n="stats.kinds">种设计载体</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="gallery.eyebrow">画廊</span></p>
+          <h2 id="gallery-title" class="section-title" data-i18n="gallery.title">素材库和成品，直接看图</h2>
+          <p class="section-lead" data-i18n="gallery.lead">都是插件里的真实截图。点图放大，用 ← → 切换。</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="画廊分类" data-i18n-attr="aria-label:gallery.tabsAria">
+          <button class="tab is-active" role="tab" id="tab-templates" aria-controls="panel-templates" aria-selected="true" tabindex="0">
+            <span data-i18n="tab.templates">模板</span><span class="tab-count">100</span>
+          </button>
+          <button class="tab" role="tab" id="tab-kinds" aria-controls="panel-kinds" aria-selected="false" tabindex="-1">
+            <span data-i18n="tab.kinds">新类型</span><span class="tab-count">v2.2</span>
+          </button>
+          <button class="tab" role="tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false" tabindex="-1">
+            <span data-i18n="tab.styles">风格墙</span><span class="tab-count">46</span>
+          </button>
+          <button class="tab" role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false" tabindex="-1">
+            <span data-i18n="tab.components">组件</span><span class="tab-count">122</span>
+          </button>
+          <button class="tab" role="tab" id="tab-tryon" aria-controls="panel-tryon" aria-selected="false" tabindex="-1">
+            <span data-i18n="tab.tryon">一键试穿</span>
+          </button>
+          <button class="tab" role="tab" id="tab-showcase" aria-controls="panel-showcase" aria-selected="false" tabindex="-1">
+            <span data-i18n="tab.showcase">成品展示</span>
+          </button>
+        </div>
+
+        <div class="panels">
+          <article class="panel is-active" role="tabpanel" id="panel-templates" aria-labelledby="tab-templates" tabindex="0">
+            <div class="panel-copy">
+              <h3 data-i18n="p1.title">100 套模板，复制一份接着改</h3>
+              <p data-i18n="p1.body">素材库按类型筛：App 14、小程序 14、网页 11、幻灯片 10、海报 9、平板 9、桌面软件 9、邮件 9、简历 5、单据证书 5、数据大屏 5。</p>
+              <ul class="ticks">
+                <li data-i18n="p1.li1">点「复制模板使用」，复制到自己的设计里继续改</li>
+                <li data-i18n="p1.li2">卡片标明类型、屏数和能否商用</li>
+                <li data-i18n="p1.li3">挑中的加进对话，补一句再发</li>
+              </ul>
+            </div>
+            <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/templates-100.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/templates-100.jpg" width="1600" height="1213" loading="lazy" decoding="async"
+                   alt="素材库模板页：100 套模板按 App、小程序、网页、海报、幻灯片等类型筛选" data-i18n-attr="alt:p1.alt">
+              <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
+            </button>
+          </article>
+
+          <article class="panel" role="tabpanel" id="panel-kinds" aria-labelledby="tab-kinds" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="p2.title">v2.2 新增：数据大屏、简历、单据证书</h3>
+              <p data-i18n="p2.body">数据大屏按 1920×1080 出图，简历按 A4 排版，报价单、订单确认单、结业证书都能直接做。</p>
+              <ul class="ticks">
+                <li data-i18n="p2.li1">一键导出 PNG / PDF / PPT</li>
+                <li data-i18n="p2.li2">和其他类型一样能点选修改、转成代码</li>
+              </ul>
+            </div>
+            <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/new-kinds.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/new-kinds.jpg" width="1600" height="1065" loading="lazy" decoding="async"
+                   alt="v2.2 新增三大类型：物流调度数据大屏、设计师双栏简历、报价单、订单确认单和结业证书" data-i18n-attr="alt:p2.alt">
+              <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
+            </button>
+          </article>
+
+          <article class="panel" role="tabpanel" id="panel-styles" aria-labelledby="tab-styles" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="p3.title">46 张风格卡，5 种气质分组</h3>
+              <p data-i18n="p3.body">玻璃质感、深色高级、中式雅致、活泼年轻、运动能量、专业科技……每张卡定好配色、字体和圆角。</p>
+              <ul class="ticks">
+                <li data-i18n="p3.li1">点「加入对话」，就照这套风格做</li>
+                <li data-i18n="p3.li2">没定风格时，模型先按题材挑一张再动手</li>
+                <li data-i18n="p3.li3">导航吸顶，长列表一键回到顶部</li>
+              </ul>
+            </div>
+            <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/styles-46.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/styles-46.jpg" width="1600" height="1213" loading="lazy" decoding="async"
+                   alt="风格墙：玻璃质感、深色高级、中式雅致、活泼年轻、运动能量、专业科技等风格卡" data-i18n-attr="alt:p3.alt">
+              <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
+            </button>
+          </article>
+
+          <article class="panel" role="tabpanel" id="panel-components" aria-labelledby="tab-components" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="p4.title">122 个能直接上手试的真组件</h3>
+              <p data-i18n="p4.body">果冻点赞、放大程序坞、咔哒旋钮、逐字回复、悬浮按钮、九宫格看图……分 13 类，从 App 界面、小程序和电商到数据图表、AI 交互、手势。</p>
+              <ul class="ticks">
+                <li data-i18n="p4.li1">在卡片里就能点、能交互，不是静态图</li>
+                <li data-i18n="p4.li2">挑中的加进对话，直接用进设计</li>
+              </ul>
+            </div>
+            <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/components-122.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/components-122.jpg" width="1600" height="1213" loading="lazy" decoding="async"
+                   alt="组件库：果冻点赞、放大程序坞、咔哒旋钮、逐字回复、悬浮按钮、九宫格看图等 122 个可交互组件" data-i18n-attr="alt:p4.alt">
+              <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
+            </button>
+          </article>
+
+          <article class="panel" role="tabpanel" id="panel-tryon" aria-labelledby="tab-tryon" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="p5.title">风格一键试穿，满意再保存</h3>
+              <p data-i18n="p5.body">在「整套主题」里点一种风格，6 屏一起换上看效果；不合适就「取消」或「恢复」。画布上屏与屏之间的跳转，用连线标得清清楚楚。</p>
+              <ul class="ticks">
+                <li data-i18n="p5.li1">推荐、全部、我的风格分开放</li>
+                <li data-i18n="p5.li2">也能给参考图，存成自己的风格</li>
+              </ul>
+            </div>
+            <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/try-style.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/try-style.jpg" width="1600" height="1485" loading="lazy" decoding="async"
+                   alt="整套主题面板：6 屏健身会员 App 一键试穿深色高级风格，屏与屏之间有跳转连线" data-i18n-attr="alt:p5.alt">
+              <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
+            </button>
+          </article>
+
+          <article class="panel" role="tabpanel" id="panel-showcase" aria-labelledby="tab-showcase" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="p6.title">导出展示图，直接发给客户</h3>
+              <p data-i18n="p6.body">6 屏的健身会员 App 自动排成一张展示图，带设备框、屏名和日期。</p>
+              <ul class="ticks">
+                <li data-i18n="p6.li1">也能导出 PDF、PPT，或双击就能打开的 HTML 演示</li>
+                <li data-i18n="p6.li2">手机扫码，按真机尺寸预览</li>
+              </ul>
+            </div>
+            <button class="zoom panel-media panel-media-light" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/showcase.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
+              <img src="assets/showcase.jpg" width="1600" height="1740" loading="lazy" decoding="async"
+                   alt="导出的展示图：健身会员 App 的 6 屏排成一张，带设备框和屏名" data-i18n-attr="alt:p6.alt">
+              <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="section section-alt" id="workflow" aria-labelledby="workflow-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="wf.eyebrow">流程</span></p>
+          <h2 id="workflow-title" class="section-title" data-i18n="wf.title">从一句话，到能交付的代码</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3 data-i18n="wf.s1.title">挑起点，或直接说一句</h3>
+            <p data-i18n="wf.s1.body">选模板、选风格，或者直接描述需求。同时出 3 个方向并排对比，选中一个做全套；排版、配色、文案三个光标在画布上实时画界面。</p>
+            <div class="step-tags" aria-hidden="true">
+              <span class="cursor-tag c-blue" data-i18n="cur.layout">排版</span>
+              <span class="cursor-tag c-orange" data-i18n="cur.color">配色</span>
+              <span class="cursor-tag c-green" data-i18n="cur.copy">文案</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3 data-i18n="wf.s2.title">点哪，改哪</h3>
+            <p data-i18n="wf.s2.body">点选元素或用画笔圈出来，说一句就改。改字、改样式、页面设置都能撤销重做；还能切换页面状态，用 mock.json 模拟数据。</p>
+            <div class="step-tags" aria-hidden="true">
+              <kbd>⌘Z</kbd><kbd>⇧⌘Z</kbd><code class="chip-mono">mock.json</code>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3 data-i18n="wf.s3.title">自动检查，一键导出</h3>
+            <p data-i18n="wf.s3.body">自动查文字溢出、对比度、灵动岛和小程序胶囊安全区。一键导出 PNG / PDF / PPT / 离线 HTML 演示，或扫码在手机上真机预览。</p>
+            <div class="step-tags" aria-hidden="true">
+              <span class="chip-mono">PNG</span><span class="chip-mono">PDF</span><span class="chip-mono">PPT</span><span class="chip-mono">HTML</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3 data-i18n="wf.s4.title">转成代码，逐屏比对</h3>
+            <p data-i18n="wf.s4.body">一键转 React / Vue / Next.js / HTML / uni-app / 原生小程序，嵌入式屏幕转 LVGL 或 QML，并和设计稿逐屏像素比对。</p>
+            <div class="step-tags" aria-hidden="true">
+              <span class="chip-mono">React</span><span class="chip-mono">Vue</span><span class="chip-mono">uni-app</span><span class="chip-mono">LVGL</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features bento -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="ft.eyebrow">功能</span></p>
+          <h2 id="features-title" class="section-title" data-i18n="ft.title">做设计要用的，都在右边这一栏</h2>
+        </header>
+
+        <div class="bento">
+          <article class="card card-cursors">
+            <div class="card-visual">
+            <div class="mini-canvas" aria-hidden="true">
+              <div class="mini-phone"><i></i><i></i><i class="w60"></i><i class="tall"></i></div>
+              <div class="mini-phone"><i class="w60"></i><i class="tall"></i><i></i><i></i></div>
+              <div class="mini-phone is-live">
+                <i></i><i class="w60 is-sel"></i><i class="tall is-paint"></i><i class="is-type"></i>
+                <span class="cursor-tag c-blue mc-1" data-i18n="cur.layout">排版</span>
+                <span class="cursor-tag c-orange mc-2" data-i18n="cur.color">配色</span>
+                <span class="cursor-tag c-green mc-3" data-i18n="cur.copy">文案</span>
+              </div>
+            </div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.cursors.title">三个方向并排，实时多光标</h3>
+              <p data-i18n="ft.cursors.body">同一句需求出 A / B / C 三版并排对比。排版拖出选框，配色刷满颜色，文案逐字打出来——新长出来的每一块都看得见。</p>
+            </div>
+          </article>
+
+          <article class="card card-code">
+            <div class="card-visual">
+            <div class="code-targets" aria-hidden="true">
+              <span class="chip-mono">React</span><span class="chip-mono">Vue</span><span class="chip-mono">Next.js</span><span class="chip-mono">HTML</span>
+              <span class="chip-mono">uni-app</span><span class="chip-mono" data-i18n="ft.code.mp">原生小程序</span><span class="chip-mono">LVGL (C)</span><span class="chip-mono">Qt Quick / QML</span>
+            </div>
+            <div class="diff-bar" aria-hidden="true">
+              <span class="diff-label" data-i18n="ft.code.diff">逐屏像素比对</span>
+              <span class="diff-track"><span class="diff-fill"></span></span>
+              <span class="diff-value">&lt; 3%</span>
+            </div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.code.title">转成代码，逐屏像素比对</h3>
+              <p data-i18n="ft.code.body">每屏写完自动截图逐像素比，差异降到 3% 以下才做下一屏。小程序、嵌入式小屏也一样。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+            <ul class="check-list" aria-hidden="true">
+              <li><span class="dot d-red"></span><span data-i18n="ft.check.i1">文字溢出、被截断</span></li>
+              <li><span class="dot d-orange"></span><span data-i18n="ft.check.i2">对比度不足（WCAG）</span></li>
+              <li><span class="dot d-orange"></span><span data-i18n="ft.check.i3">灵动岛 / 胶囊安全区</span></li>
+              <li><span class="dot d-blue"></span><span data-i18n="ft.check.i4">点击区、字号太小</span></li>
+            </ul>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.check.title">设计检查</h3>
+              <p data-i18n="ft.check.body">问题直接标在页面上，点一条就跳过去；模型做完也会自己查一遍再改。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+            <div class="file-row" aria-hidden="true">
+              <span class="file">PNG</span><span class="file">PDF</span><span class="file">PPT</span><span class="file">HTML</span>
+              <span class="file file-qr"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM10 10h1.5v1.5H10zM12.5 12.5H14V14h-1.5zM12.5 9H14v1.5h-1.5zM9 12.5h1.5V14H9z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.export.title">导出与分享</h3>
+              <p data-i18n="ft.export.body">几百屏也能全部导出，PPT 里屏与屏的跳转照样能点；离线 HTML 演示带设备框，手机扫码看真机尺寸。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+              <div class="edit-demo" aria-hidden="true">
+                <span class="ed-line w70"></span>
+                <span class="ed-line w45 ed-pen"></span>
+                <span class="ed-row"><span class="ed-btn"><i></i><i></i><i></i><i></i></span><span class="ed-dot"></span></span>
+              </div>
+              <div class="kbd-row" aria-hidden="true"><kbd>⌘Z</kbd><kbd>⇧⌘Z</kbd></div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.edit.title">点选、画笔、撤销重做</h3>
+              <p data-i18n="ft.edit.body">点一个元素或用画笔圈一下，说要怎么改。改过的地方标个圆点，随时撤销重做、恢复原值。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+            <pre class="mini-code" aria-hidden="true"><span class="tk-key">"stage"</span>: <span class="tk-str">"offer"</span>,
+<span class="tk-key">"checkedIn"</span>: <span class="tk-bool">true</span></pre>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.mock.title">状态切换与模拟数据</h3>
+              <p data-i18n="ft.mock.body">说「点了要真的变」，模型写一份 mock.json 当数据源：点了真变，换页、刷新都还在。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+              <div class="font-row" aria-hidden="true"><span class="font-big">18</span><span class="font-sample">Aa 永</span></div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.fonts.title">18 款免费可商用字体</h3>
+              <p data-i18n="ft.fonts.body">思源黑体 / 宋体、得意黑、站酷系列、毛笔楷书、行书，加上 Inter 等英文字体，导出时一起带走。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+            <div class="ds-row" aria-hidden="true">
+              <span class="ds-swatch s1"></span><span class="ds-swatch s2"></span><span class="ds-swatch s3"></span><span class="ds-swatch s4"></span><span class="ds-swatch s5"></span>
+            </div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.ds.title">5 套设计系统 · 64 张占位图</h3>
+              <p data-i18n="ft.ds.body">给官网地址就能提取品牌设计系统，以后都照它做；另有 64 张 AI 占位示意图。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+              <div class="ds-row lib-row" aria-hidden="true">
+                <span class="lib-num">100</span><span class="lib-num">46</span><span class="lib-num">122</span><span class="lib-num">5</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="ft.lib.title">素材库，挑中就用</h3>
+              <p data-i18n="ft.lib.body">模板、风格、组件、设计系统都在「素材库」，挑中点「加入对话」，补一句就开工。</p>
+            </div>
+          </article>
+
+          <article class="card card-kinds">
+            <div class="card-body">
+              <h3 data-i18n="ft.kinds.title">14 种设计载体</h3>
+              <p data-i18n="ft.kinds.body">手机、浏览器、软件窗口，各自套着对应的设备框。</p>
+            </div>
+            <ul class="kind-chips">
+              <li data-i18n="kind.web">网页</li>
+              <li>App</li>
+              <li data-i18n="kind.mp">小程序</li>
+              <li data-i18n="kind.desktop">桌面软件</li>
+              <li data-i18n="kind.tablet">平板</li>
+              <li data-i18n="kind.poster">海报</li>
+              <li data-i18n="kind.slides">幻灯片</li>
+              <li data-i18n="kind.email">邮件</li>
+              <li data-i18n="kind.resume">简历</li>
+              <li data-i18n="kind.docs">单据证书</li>
+              <li data-i18n="kind.dashboard">数据大屏</li>
+              <li data-i18n="kind.roadmap">路线图与导图</li>
+              <li data-i18n="kind.dsh">DSH 插件</li>
+              <li data-i18n="kind.embedded">嵌入式小屏</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="section section-alt" id="install" aria-labelledby="install-title">
+      <div class="container install-grid">
+        <div>
+          <header class="section-head section-head-left">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="in.eyebrow">安装</span></p>
+            <h2 id="install-title" class="section-title" data-i18n="in.title">三步装好，不用重启</h2>
+          </header>
+          <ol class="install-steps">
+            <li><span class="is-num">1</span><p data-i18n="in.s1">打开 DSH 左侧「插件」→「添加插件」</p></li>
+            <li><span class="is-num">2</span><p data-i18n="in.s2">输入 <code>dsh-design-studio</code> 安装（连不上 npm 会自动换国内镜像）</p></li>
+            <li><span class="is-num">3</span><p data-i18n="in.s3">点「立即启用」，新建会话选「设计模式」即可</p></li>
+          </ol>
+          <p class="install-note" data-i18n="in.note">Mac、Windows 的 DSH 桌面版和网页版都能用。「设计检查」需要电脑装有 Chrome 或 Edge。</p>
+        </div>
+
+        <aside class="install-card" aria-label="安装信息" data-i18n-attr="aria-label:in.cardAria">
+          <p class="ic-label" data-i18n="in.pkg">包名</p>
+          <div class="ic-field">
+            <code>dsh-design-studio</code>
+            <button class="copy-btn copy-btn-solid" type="button" data-copy="dsh-design-studio">
+              <svg class="i-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.2" y="5.2" width="8.3" height="8.3" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 3.2A1.7 1.7 0 0 0 9 2.5H4.2a1.7 1.7 0 0 0-1.7 1.7V9a1.7 1.7 0 0 0 .7 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg class="i-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="copy.label">复制</span>
+            </button>
+          </div>
+          <ul class="ic-links">
+            <li>
+              <a href="https://github.com/OrderG-X/dsh-design-studio/releases/latest" target="_blank" rel="noopener">
+                <span data-i18n="in.release">最新版本</span><span class="ic-meta">v2.2.1</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/dsh-design-studio" target="_blank" rel="noopener">
+                <span>npm</span><span class="ic-meta">dsh-design-studio</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://awesome-dsh-plugin.com" target="_blank" rel="noopener">
+                <span data-i18n="in.market">DSH 插件市场</span><span class="ic-meta">awesome-dsh-plugin.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/OrderG-X/dsh-design-studio" target="_blank" rel="noopener">
+                <span data-i18n="in.source">源码</span><span class="ic-meta">GitHub · ★ <span data-stars>197+</span></span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="faq.eyebrow">问答</span></p>
+          <h2 id="faq-title" class="section-title" data-i18n="faq.title">常见问题</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary data-i18n="faq.q1">设计工作台是什么？</summary>
+            <p data-i18n="faq.a1">设计工作台（包名 <code>dsh-design-studio</code>）是 DeepSeek Harness（DSH）的 MIT 开源设计插件。在设计模式里说一句要做什么，网页、App、小程序、海报、幻灯片等设计会在右侧画布上实时生成，可以点选修改、导出图片和文档，或转成前端代码。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">要付费吗？</summary>
+            <p data-i18n="faq.a2">插件本身 MIT 开源、免费使用，源码在 GitHub。生成设计时用的是你在 DSH 里配置的模型。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">支持哪些系统？</summary>
+            <p data-i18n="faq.a3">Mac 和 Windows 上的 DSH 桌面版、网页版都能用，装好不用重启 DSH。「设计检查」需要电脑上装有 Chrome 或 Edge。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">能做哪些类型的设计？</summary>
+            <p data-i18n="faq.a4">共 14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图，以及 DSH 插件界面和嵌入式小屏。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">能转成什么代码？</summary>
+            <p data-i18n="faq.a5">React、Vue、Next.js、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q6">安装时连不上 npm 怎么办？</summary>
+            <p data-i18n="faq.a6">DSH 会自动换用国内镜像，照常输入包名 <code>dsh-design-studio</code> 安装即可。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q7">怎么更新到新版本？</summary>
+            <p data-i18n="faq.a7">DSH 0.2.2 起，在「插件」页点开设计工作台，点「更新到 …」即可。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/favicon.svg" width="28" height="28" alt="">
+          <span class="brand-name" data-i18n="brand.name">设计工作台</span>
+        </a>
+        <p class="footer-tag" data-i18n="footer.tag">DeepSeek Harness 的开源设计插件。</p>
+        <p class="footer-notice" data-i18n="footer.notice">图中示例设计由 AI 生成</p>
+      </div>
+
+      <nav class="footer-col" aria-label="项目" data-i18n-attr="aria-label:footer.project">
+        <h2 data-i18n="footer.project">项目</h2>
+        <a href="https://github.com/OrderG-X/dsh-design-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/OrderG-X/dsh-design-studio/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://www.npmjs.com/package/dsh-design-studio" target="_blank" rel="noopener">npm</a>
+        <a href="https://awesome-dsh-plugin.com" target="_blank" rel="noopener" data-i18n="in.market">DSH 插件市场</a>
+        <a href="llms.txt">llms.txt</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="更多 DSH 插件" data-i18n-attr="aria-label:footer.more">
+        <h2 data-i18n="footer.more">更多 DSH 插件</h2>
+        <a href="https://github.com/OrderG-X/dsh-chrome-bridge" target="_blank" rel="noopener">dsh-chrome-bridge</a>
+        <a href="https://github.com/OrderG-X/dsh-mac-computer-use" target="_blank" rel="noopener">dsh-mac-computer-use</a>
+        <a href="https://github.com/OrderG-X/dsh-mobile" target="_blank" rel="noopener">dsh-mobile</a>
+        <a href="https://github.com/OrderG-X/dsh-pages" target="_blank" rel="noopener">dsh-pages</a>
+        <a href="https://github.com/OrderG-X/dsh-video-preview" target="_blank" rel="noopener">dsh-video-preview</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="作者" data-i18n-attr="aria-label:footer.by">
+        <h2 data-i18n="footer.by">作者</h2>
+        <a href="https://github.com/OrderG-X" target="_blank" rel="noopener">OrderG-X</a>
+        <a href="https://x.com/OrderG_X" target="_blank" rel="noopener">X · @OrderG_X</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 OrderG-X</span>
+      <a href="https://github.com/OrderG-X/dsh-design-studio/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">MIT 许可证</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="图片预览" data-i18n-attr="aria-label:lb.aria">
+    <div class="lb-top">
+      <span class="lb-count" aria-live="polite"></span>
+      <button class="lb-btn lb-close" type="button" aria-label="关闭" data-i18n-attr="aria-label:lb.close">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="lb-btn lb-nav lb-prev" type="button" aria-label="上一张" data-i18n-attr="aria-label:lb.prev">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="">
+      <figcaption class="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-nav lb-next" type="button" aria-label="下一张" data-i18n-attr="aria-label:lb.next">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
