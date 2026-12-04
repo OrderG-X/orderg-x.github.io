@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>设计工作台 · Design Studio — DeepSeek Harness 开源设计插件</title>
-  <meta name="description" content="设计工作台（dsh-design-studio）是 DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片在画布上实时生成；点选修改，一键导出 PNG / PDF / PPT，转成 React / Vue / Next.js / uni-app 代码。内置 100 套模板、46 套风格、122 个可交互组件。">
+  <meta name="description" content="设计工作台（dsh-design-studio）是 DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片、嵌入式 HMI 在画布上实时生成；点选修改，一键导出 PNG / PDF / PPT，转成 React / Vue / Next.js / uni-app / LVGL / QML 代码。内置 106 套模板、50 套风格、132 个可交互组件与 1,506 个单色矢量图标。">
   <meta name="keywords" content="设计工作台, Design Studio, dsh-design-studio, DeepSeek Harness, DSH 插件, AI 设计, AI UI 设计, 设计转代码, 小程序设计, App 设计, 网页设计, 海报设计, 幻灯片, 数据大屏, 简历模板, LVGL, QML, uni-app, React, Vue, Next.js">
   <meta name="author" content="OrderG-X">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@OrderG_X">
   <meta name="twitter:title" content="设计工作台 · Design Studio for DeepSeek Harness">
-  <meta name="twitter:description" content="说一句话，三个设计方向并排长出来。100 套模板、46 套风格、122 个组件，一键导出、转成代码。MIT 开源。">
+  <meta name="twitter:description" content="说一句话，三个设计方向并排长出来。106 套模板、50 套风格、132 个组件、1,506 个图标，一键导出、转成代码。MIT 开源。">
   <meta name="twitter:image" content="https://orderg-x.github.io/assets/hero.jpg">
 
   <script>
@@ -65,7 +65,7 @@
         "applicationCategory": "DesignApplication",
         "applicationSubCategory": "DeepSeek Harness (DSH) plugin",
         "operatingSystem": "macOS, Windows",
-        "softwareVersion": "2.3.0",
+        "softwareVersion": "2.4.0",
         "downloadUrl": "https://www.npmjs.com/package/dsh-design-studio",
         "installUrl": "https://www.npmjs.com/package/dsh-design-studio",
         "releaseNotes": "https://github.com/OrderG-X/dsh-design-studio/releases/latest",
@@ -90,7 +90,7 @@
           "设计检查：文字溢出、对比度、灵动岛与小程序胶囊安全区",
           "导出 PNG / PDF / PPT / 离线 HTML 演示，扫码真机预览",
           "转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码，逐屏像素比对",
-          "100 套模板、46 套风格、122 个可交互组件、5 套设计规范（支持新建与可视化编辑）、18 款免费可商用字体、64 张 AI 占位示意图",
+          "106 套模板、50 套风格、132 个可交互组件（含嵌入式 HMI 仪表控件）、1,506 个单色矢量图标（内置 110 个离线常用图标）、5 套设计规范（支持新建与可视化编辑）、18 款免费可商用字体、64 张 AI 占位示意图",
           "14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图、DSH 插件、嵌入式小屏"
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -165,7 +165,7 @@
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">DSH 插件 · v2.3.0 · MIT 开源</span>
+            <span data-i18n="hero.eyebrow">DSH 插件 · v2.4.0 · MIT 开源</span>
           </p>
           <h1 id="hero-title" class="hero-title" data-i18n="hero.title">说一句话，<br>三个设计方向<br>并排长出来</h1>
           <p class="hero-lead" data-i18n="hero.lead">设计工作台是 DeepSeek Harness（DSH）的开源设计插件。网页、App、小程序、海报、幻灯片在画布上一屏屏实时生成——点哪改哪，一键导出，直接转成代码。</p>
@@ -224,9 +224,9 @@
     <section class="stats" aria-label="数量" data-i18n-attr="aria-label:stats.aria">
       <div class="container">
         <dl class="stats-grid">
-          <div class="stat"><dt class="stat-num">100</dt><dd class="stat-label" data-i18n="stats.templates">套模板</dd></div>
-          <div class="stat"><dt class="stat-num">46</dt><dd class="stat-label" data-i18n="stats.styles">套风格</dd></div>
-          <div class="stat"><dt class="stat-num">122</dt><dd class="stat-label" data-i18n="stats.components">个可交互组件</dd></div>
+          <div class="stat"><dt class="stat-num">106</dt><dd class="stat-label" data-i18n="stats.templates">套模板</dd></div>
+          <div class="stat"><dt class="stat-num">50</dt><dd class="stat-label" data-i18n="stats.styles">套风格</dd></div>
+          <div class="stat"><dt class="stat-num">132</dt><dd class="stat-label" data-i18n="stats.components">个可交互组件</dd></div>
           <div class="stat"><dt class="stat-num">14</dt><dd class="stat-label" data-i18n="stats.kinds">种设计载体</dd></div>
         </dl>
       </div>
@@ -243,16 +243,16 @@
 
         <div class="tabs" role="tablist" aria-label="画廊分类" data-i18n-attr="aria-label:gallery.tabsAria">
           <button class="tab is-active" role="tab" id="tab-templates" aria-controls="panel-templates" aria-selected="true" tabindex="0">
-            <span data-i18n="tab.templates">模板</span><span class="tab-count">100</span>
+            <span data-i18n="tab.templates">模板</span><span class="tab-count">106</span>
           </button>
           <button class="tab" role="tab" id="tab-kinds" aria-controls="panel-kinds" aria-selected="false" tabindex="-1">
             <span data-i18n="tab.kinds">新类型</span><span class="tab-count">v2.2</span>
           </button>
           <button class="tab" role="tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false" tabindex="-1">
-            <span data-i18n="tab.styles">风格墙</span><span class="tab-count">46</span>
+            <span data-i18n="tab.styles">风格墙</span><span class="tab-count">50</span>
           </button>
           <button class="tab" role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false" tabindex="-1">
-            <span data-i18n="tab.components">组件</span><span class="tab-count">122</span>
+            <span data-i18n="tab.components">组件</span><span class="tab-count">132</span>
           </button>
           <button class="tab" role="tab" id="tab-tryon" aria-controls="panel-tryon" aria-selected="false" tabindex="-1">
             <span data-i18n="tab.tryon">一键试穿</span>
@@ -265,8 +265,8 @@
         <div class="panels">
           <article class="panel is-active" role="tabpanel" id="panel-templates" aria-labelledby="tab-templates" tabindex="0">
             <div class="panel-copy">
-              <h3 data-i18n="p1.title">100 套模板，复制一份接着改</h3>
-              <p data-i18n="p1.body">素材库按类型筛：App 14、小程序 14、网页 11、幻灯片 10、海报 9、平板 9、桌面软件 9、邮件 9、简历 5、单据证书 5、数据大屏 5。</p>
+              <h3 data-i18n="p1.title">106 套模板，复制一份接着改</h3>
+              <p data-i18n="p1.body">素材库按类型筛：App 14、小程序 14、网页 11、幻灯片 10、海报 9、平板 9、桌面软件 9、邮件 9、嵌入式小屏 6、简历 5、单据证书 5、数据大屏 5。</p>
               <ul class="ticks">
                 <li data-i18n="p1.li1">点「复制模板使用」，复制到自己的设计里继续改</li>
                 <li data-i18n="p1.li2">卡片标明类型、屏数和能否商用</li>
@@ -275,7 +275,7 @@
             </div>
             <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/templates-100.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
               <img src="assets/templates-100.jpg" width="1600" height="1213" loading="lazy" decoding="async"
-                   alt="素材库模板页：100 套模板按 App、小程序、网页、海报、幻灯片等类型筛选" data-i18n-attr="alt:p1.alt">
+                   alt="素材库模板页：106 套模板按 App、小程序、网页、海报、幻灯片、嵌入式小屏等类型筛选" data-i18n-attr="alt:p1.alt">
               <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
             </button>
           </article>
@@ -298,8 +298,8 @@
 
           <article class="panel" role="tabpanel" id="panel-styles" aria-labelledby="tab-styles" tabindex="0" hidden>
             <div class="panel-copy">
-              <h3 data-i18n="p3.title">46 张风格卡，5 种气质分组</h3>
-              <p data-i18n="p3.body">玻璃质感、深色高级、中式雅致、活泼年轻、运动能量、专业科技……每张卡定好配色、字体和圆角。</p>
+              <h3 data-i18n="p3.title">50 张风格卡，5 种气质分组</h3>
+              <p data-i18n="p3.body">玻璃质感、深色高级、中式雅致、活泼年轻、专业科技，还含工业、家居、医疗、OLED 等嵌入式 HMI 风格卡，定好配色、字体和圆角。</p>
               <ul class="ticks">
                 <li data-i18n="p3.li1">点「加入对话」，就照这套风格做</li>
                 <li data-i18n="p3.li2">没定风格时，模型先按题材挑一张再动手</li>
@@ -315,8 +315,8 @@
 
           <article class="panel" role="tabpanel" id="panel-components" aria-labelledby="tab-components" tabindex="0" hidden>
             <div class="panel-copy">
-              <h3 data-i18n="p4.title">122 个能直接上手试的真组件</h3>
-              <p data-i18n="p4.body">果冻点赞、放大程序坞、咔哒旋钮、逐字回复、悬浮按钮、九宫格看图……分 13 类，从 App 界面、小程序和电商到数据图表、AI 交互、手势。</p>
+              <h3 data-i18n="p4.title">132 个能直接上手试的真组件</h3>
+              <p data-i18n="p4.body">果冻点赞、放大程序坞、咔哒旋钮、逐字回复、悬浮按钮、嵌入式 HMI 仪表盘与温控环……分 14 类，涵盖 App、小程序、电商、图表、AI 交互、手势和嵌入式小屏。</p>
               <ul class="ticks">
                 <li data-i18n="p4.li1">在卡片里就能点、能交互，不是静态图</li>
                 <li data-i18n="p4.li2">挑中的加进对话，直接用进设计</li>
@@ -324,7 +324,7 @@
             </div>
             <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/components-122.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
               <img src="assets/components-122.jpg" width="1600" height="1213" loading="lazy" decoding="async"
-                   alt="组件库：果冻点赞、放大程序坞、咔哒旋钮、逐字回复、悬浮按钮、九宫格看图等 122 个可交互组件" data-i18n-attr="alt:p4.alt">
+                   alt="组件库：果冻点赞、放大程序坞、咔哒旋钮、逐字回复、悬浮按钮、嵌入式 HMI 控件等 132 个可交互组件" data-i18n-attr="alt:p4.alt">
               <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
             </button>
           </article>
@@ -536,12 +536,12 @@
           <article class="card">
             <div class="card-visual">
               <div class="ds-row lib-row" aria-hidden="true">
-                <span class="lib-num">100</span><span class="lib-num">46</span><span class="lib-num">122</span><span class="lib-num">5</span>
+                <span class="lib-num">106</span><span class="lib-num">50</span><span class="lib-num">132</span><span class="lib-num">5</span>
               </div>
             </div>
             <div class="card-body">
-              <h3 data-i18n="ft.lib.title">素材库，挑中就用</h3>
-              <p data-i18n="ft.lib.body">模板、风格、组件、设计规范都在「素材库」，挑中点「加入对话」，补一句就开工。</p>
+              <h3 data-i18n="ft.lib.title">素材库与 1,506 个图标，挑中就用</h3>
+              <p data-i18n="ft.lib.body">模板、风格、组件、设计规范都在「素材库」，挑中点「加入对话」就开工；另配 1,506 个单色矢量图标（内置 110 个离线常用），AI 按需直接选用。</p>
             </div>
           </article>
 
@@ -600,7 +600,7 @@
           <ul class="ic-links">
             <li>
               <a href="https://github.com/OrderG-X/dsh-design-studio/releases/latest" target="_blank" rel="noopener">
-                <span data-i18n="in.release">最新版本</span><span class="ic-meta">v2.3.0</span>
+                <span data-i18n="in.release">最新版本</span><span class="ic-meta">v2.4.0</span>
               </a>
             </li>
             <li>

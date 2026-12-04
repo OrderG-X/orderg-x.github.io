@@ -4,7 +4,7 @@
 >
 > Design Studio (`dsh-design-studio`) is an MIT-licensed design plugin for DeepSeek Harness (DSH). Describe a design once and get three directions side by side; screens are generated live on a canvas, edited by clicking or pen markup, checked automatically, exported to PNG / PDF / PPT / offline HTML, and handed off as React / Vue / Next.js / HTML / uni-app / native mini program / LVGL / QML code with per-screen pixel diffing.
 
-- Latest version: v2.3.0
+- Latest version: v2.4.0
 - License: MIT (free and open source)
 - Platforms: DSH desktop app and web app, macOS and Windows
 - Author: OrderG-X
@@ -19,9 +19,10 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 
 ## Numbers
 
-- 100 templates (套模板), filterable by kind: App 14, Mini program 14, Web 11, Slides 10, Poster 9, Tablet 9, Desktop app 9, Email 9, Resume 5, Forms & certificates 5, Dashboard 5
-- 46 style cards (套风格) in 5 mood groups, with one-click try-on
-- 122 interactive components (个可交互组件) in 13 groups
+- 106 templates (套模板), filterable by kind: App 14, Mini program 14, Web 11, Slides 10, Poster 9, Tablet 9, Desktop app 9, Email 9, Embedded HMI 6, Resume 5, Forms & certificates 5, Dashboard 5
+- 50 style cards (套风格) in 5 mood groups (including 4 LVGL-safe embedded HMI styles), with one-click try-on
+- 132 interactive components (个可交互组件) in 14 groups (including 10 LVGL-safe embedded HMI widgets)
+- 1,506 monochrome SVG icons (Tabler + Phosphor, 110 built-in offline) selected automatically by AI via `find_icons` / `use_icons`
 - 5 design guidelines (套设计规范) — create, visually edit (colors, fonts, radii, notes), preview specimen, duplicate & delete at zero token cost
 - 64 AI placeholder illustrations (张 AI 占位示意图)
 - 18 free-for-commercial-use fonts (款免费可商用字体)
@@ -46,13 +47,13 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 - Library: templates, styles (one-click try-on), interactive components, design guidelines; "Add to chat" to use any item
 - Design guidelines workbench: create from scratch, visually edit with live font preview, or extract from a website URL
 - 18 bundled free-for-commercial-use fonts (Source Han Sans / Serif, Smiley Sans, ZCOOL family, brush scripts, Inter and more)
-- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench
+- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench; v2.4.0 added 1,506 curated monochrome icons (110 built-in offline), LVGL-safe embedded HMI styles, 10 interactive HMI widgets, and 6 multi-screen embedded templates
 
 ## Links
 
 - [Website](https://orderg-x.github.io/): product site (Chinese / English)
 - [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
-- [Latest release (v2.3.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [Latest release (v2.4.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
 - [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`
 - [DSH Plugin Market](https://awesome-dsh-plugin.com): directory of DeepSeek Harness plugins
 
