@@ -43,7 +43,7 @@
     'hero.viewAria': 'Switch preview',
     'hero.viewShot': 'Canvas',
     'hero.viewDemo': 'Full demo GIF',
-    'hero.loading': 'Loading demo (5.3 MB)…',
+    'hero.loading': 'Loading demo (2.6 MB)…',
     'hero.altShot': 'Design Studio canvas: one gym-app brief rendered as three directions A/B/C, with Layout, Color and Copy cursors drawing the third screen',
     'hero.altDemo': 'Full demo: one sentence, three directions, pick one, click to edit',
     'zoom.aria': 'Zoom image',
