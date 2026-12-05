@@ -1,10 +1,10 @@
 # 设计工作台 · Design Studio (dsh-design-studio)
 
-> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 DeepSeek Harness（DSH）的 MIT 开源设计插件。在设计模式里说一句要做什么，同时出 3 个设计方向并排对比；网页、App、小程序、海报、幻灯片等设计在 DSH 右侧画布上实时生成，点选或画笔标注直接修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，并能转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码、逐屏像素比对。
+> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 DeepSeek Harness（DSH）的 MIT 开源设计插件。在设计模式里说一句要做什么，同时出 3 个设计方向并排对比；网页、App、小程序、海报、幻灯片等设计在 DSH 右侧画布上实时生成，支持直接打开现有项目修改 UI（含 React 19 源码定位），点选或画笔标注直接修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，并能转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码、逐屏像素比对。
 >
-> Design Studio (`dsh-design-studio`) is an MIT-licensed design plugin for DeepSeek Harness (DSH). Describe a design once and get three directions side by side; screens are generated live on a canvas, edited by clicking or pen markup, checked automatically, exported to PNG / PDF / PPT / offline HTML, and handed off as React / Vue / Next.js / HTML / uni-app / native mini program / LVGL / QML code with per-screen pixel diffing.
+> Design Studio (`dsh-design-studio`) is an MIT-licensed design plugin for DeepSeek Harness (DSH). Describe a design once and get three directions side by side; screens are generated live on a canvas, edited by clicking or pen markup (including opening existing projects with React 19 source detection), checked automatically, exported to PNG / PDF / PPT / offline HTML, and handed off as React / Vue / Next.js / Flutter / HTML / uni-app / native mini program / LVGL / QML code with per-screen pixel diffing.
 
-- Latest version: v2.4.0
+- Latest version: v2.5.0
 - License: MIT (free and open source)
 - Platforms: DSH desktop app and web app, macOS and Windows
 - Author: OrderG-X
@@ -19,7 +19,7 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 
 ## Numbers
 
-- 106 templates (套模板), filterable by kind: App 14, Mini program 14, Web 11, Slides 10, Poster 9, Tablet 9, Desktop app 9, Email 9, Embedded HMI 6, Resume 5, Forms & certificates 5, Dashboard 5
+- 112 templates (套模板), filterable by kind: App 15, Mini program 14, Web 13, Tablet 11, Slides 10, Poster 9, Desktop app 9, Email 9, Embedded HMI 7, Resume 5, Forms & certificates 5, Dashboard 5 (including 6 Home Assistant dashboards: wall hub, energy, mobile companion, 86-box wall panel, architectural floorplan, homelab & NAS monitor)
 - 50 style cards (套风格) in 5 mood groups (including 4 LVGL-safe embedded HMI styles), with one-click try-on
 - 132 interactive components (个可交互组件) in 14 groups (including 10 LVGL-safe embedded HMI widgets)
 - 1,506 monochrome SVG icons (Tabler + Phosphor, 110 built-in offline) selected automatically by AI via `find_icons` / `use_icons`
@@ -33,7 +33,7 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 1. Pick a starting point or just describe it → three directions appear side by side; pick one to build the full set while named cursors (Layout / Color / Copy) draw it live on the canvas.
 2. Click an element or mark it with the pen to edit it. Text, style and page-setting edits support undo / redo (⌘Z / ⇧⌘Z). Switch page states and drive them with `mock.json` mock data.
 3. Automatic design check: text overflow and clipping, low contrast (WCAG), Dynamic Island / mini-program capsule safe areas, tap targets and text that are too small. Export PNG / PDF / PPT / offline HTML demo, or scan a QR code to preview on a real phone.
-4. One-click code handoff to React / Vue / Next.js / HTML / uni-app / native WeChat mini program, or LVGL (C) and Qt Quick / QML for embedded screens, with per-screen pixel diffing against the design.
+4. One-click code handoff to React / Vue / Next.js / Flutter / HTML / uni-app / native WeChat mini program, or LVGL (C) and Qt Quick / QML for embedded screens, with per-screen pixel diffing against the design.
 
 ## Features
 
@@ -47,13 +47,13 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 - Library: templates, styles (one-click try-on), interactive components, design guidelines; "Add to chat" to use any item
 - Design guidelines workbench: create from scratch, visually edit with live font preview, or extract from a website URL
 - 18 bundled free-for-commercial-use fonts (Source Han Sans / Serif, Smiley Sans, ZCOOL family, brush scripts, Inter and more)
-- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench; v2.4.0 added 1,506 curated monochrome icons (110 built-in offline), LVGL-safe embedded HMI styles, 10 interactive HMI widgets, and 6 multi-screen embedded templates
+- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench; v2.4.0 added 1,506 curated monochrome icons (110 built-in offline), LVGL-safe embedded HMI styles, 10 interactive HMI widgets, and 6 multi-screen embedded templates; v2.5.0 cut tool schema tokens by 49% and SKILL.md by 65% via two-layer loading + focus-screen screenshots, fixed 3 sidebar drag auto-zoom bugs, added Open Existing Project & React 19 source detection, added Flutter (Dart) handoff, and published 6 Home Assistant dashboard templates
 
 ## Links
 
 - [Website](https://orderg-x.github.io/): product site (Chinese / English)
 - [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
-- [Latest release (v2.4.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [Latest release (v2.5.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
 - [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`
 - [DSH Plugin Market](https://awesome-dsh-plugin.com): directory of DeepSeek Harness plugins
 

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>设计工作台 · Design Studio — DeepSeek Harness 开源设计插件</title>
-  <meta name="description" content="设计工作台（dsh-design-studio）是 DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片、嵌入式 HMI 在画布上实时生成；点选修改，一键导出 PNG / PDF / PPT，转成 React / Vue / Next.js / uni-app / LVGL / QML 代码。内置 106 套模板、50 套风格、132 个可交互组件与 1,506 个单色矢量图标。">
-  <meta name="keywords" content="设计工作台, Design Studio, dsh-design-studio, DeepSeek Harness, DSH 插件, AI 设计, AI UI 设计, 设计转代码, 小程序设计, App 设计, 网页设计, 海报设计, 幻灯片, 数据大屏, 简历模板, LVGL, QML, uni-app, React, Vue, Next.js">
+  <meta name="description" content="设计工作台（dsh-design-studio）是 DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片、嵌入式 HMI 在画布上实时生成；支持直接打开现有项目修改 UI，一键导出 PNG / PDF / PPT，转成 React / Vue / Next.js / Flutter / uni-app / LVGL / QML 代码。内置 112 套模板（含 6 套 Home Assistant）、50 套风格、132 个可交互组件与 1,506 个单色矢量图标。">
+  <meta name="keywords" content="设计工作台, Design Studio, dsh-design-studio, DeepSeek Harness, DSH 插件, AI 设计, AI UI 设计, 设计转代码, 小程序设计, App 设计, 网页设计, 海报设计, 幻灯片, 数据大屏, 简历模板, Home Assistant, Flutter, LVGL, QML, uni-app, React, Vue, Next.js">
   <meta name="author" content="OrderG-X">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://orderg-x.github.io/">
@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@OrderG_X">
   <meta name="twitter:title" content="设计工作台 · Design Studio for DeepSeek Harness">
-  <meta name="twitter:description" content="说一句话，三个设计方向并排长出来。106 套模板、50 套风格、132 个组件、1,506 个图标，一键导出、转成代码。MIT 开源。">
+  <meta name="twitter:description" content="说一句话，三个设计方向并排长出来。112 套模板（含 6 套 Home Assistant）、50 套风格、132 个组件、1,506 个图标，一键导出、转成 Flutter / 前端 / 嵌入式代码。MIT 开源。">
   <meta name="twitter:image" content="https://orderg-x.github.io/assets/hero.jpg">
 
   <script>
@@ -60,12 +60,12 @@
         "@id": "https://orderg-x.github.io/#software",
         "name": "设计工作台 · Design Studio",
         "alternateName": ["dsh-design-studio", "DSH Design Studio", "设计工作台"],
-        "description": "DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片等在画布上实时生成；点选或画笔标注修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码并逐屏像素比对。",
+        "description": "DeepSeek Harness（DSH）的 MIT 开源设计插件：说一句话同时出 3 个设计方向，网页、App、小程序、海报、幻灯片等在画布上实时生成；支持打开现有项目修改 UI（含 React 19 源码定位）、点选或画笔标注修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码并逐屏像素比对。",
         "url": "https://orderg-x.github.io/",
         "applicationCategory": "DesignApplication",
         "applicationSubCategory": "DeepSeek Harness (DSH) plugin",
         "operatingSystem": "macOS, Windows",
-        "softwareVersion": "2.4.0",
+        "softwareVersion": "2.5.0",
         "downloadUrl": "https://www.npmjs.com/package/dsh-design-studio",
         "installUrl": "https://www.npmjs.com/package/dsh-design-studio",
         "releaseNotes": "https://github.com/OrderG-X/dsh-design-studio/releases/latest",
@@ -89,8 +89,9 @@
           "状态切换与 mock.json 模拟数据",
           "设计检查：文字溢出、对比度、灵动岛与小程序胶囊安全区",
           "导出 PNG / PDF / PPT / 离线 HTML 演示，扫码真机预览",
-          "转成 React / Vue / Next.js / HTML / uni-app / 原生小程序 / LVGL / QML 代码，逐屏像素比对",
-          "106 套模板、50 套风格、132 个可交互组件（含嵌入式 HMI 仪表控件）、1,506 个单色矢量图标（内置 110 个离线常用图标）、5 套设计规范（支持新建与可视化编辑）、18 款免费可商用字体、64 张 AI 占位示意图",
+          "转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码，逐屏像素比对",
+          "112 套模板（含 6 套 Home Assistant 面板与嵌入式 HMI）、50 套风格、132 个可交互组件、1,506 个单色矢量图标（内置 110 个离线常用图标）、5 套设计规范（支持新建与可视化编辑）、18 款免费可商用字体、64 张 AI 占位示意图",
+          "全链路 Token 瘦身（两层按需加载技能 + 聚焦屏截图）与打开现有项目直接修改 UI（支持 React 18/19 源码定位）",
           "14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图、DSH 插件、嵌入式小屏"
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -113,7 +114,7 @@
           { "@type": "Question", "name": "要付费吗？", "acceptedAnswer": { "@type": "Answer", "text": "插件本身 MIT 开源、免费使用，源码在 GitHub。生成设计时用的是你在 DSH 里配置的模型。" } },
           { "@type": "Question", "name": "支持哪些系统？", "acceptedAnswer": { "@type": "Answer", "text": "Mac 和 Windows 上的 DSH 桌面版、网页版都能用，装好不用重启 DSH。「设计检查」需要电脑上装有 Chrome 或 Edge。" } },
           { "@type": "Question", "name": "能做哪些类型的设计？", "acceptedAnswer": { "@type": "Answer", "text": "共 14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图，以及 DSH 插件界面和嵌入式小屏。" } },
-          { "@type": "Question", "name": "能转成什么代码？", "acceptedAnswer": { "@type": "Answer", "text": "React、Vue、Next.js、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。" } },
+          { "@type": "Question", "name": "能转成什么代码？", "acceptedAnswer": { "@type": "Answer", "text": "React、Vue、Next.js、Flutter、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。" } },
           { "@type": "Question", "name": "安装时连不上 npm 怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "DSH 会自动换用国内镜像，照常输入包名 dsh-design-studio 安装即可。" } },
           { "@type": "Question", "name": "怎么更新到新版本？", "acceptedAnswer": { "@type": "Answer", "text": "DSH 0.2.2 起，在「插件」页点开设计工作台，点「更新到 …」即可。" } }
         ]
@@ -165,7 +166,7 @@
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">DSH 插件 · v2.4.0 · MIT 开源</span>
+            <span data-i18n="hero.eyebrow">DSH 插件 · v2.5.0 · MIT 开源</span>
           </p>
           <h1 id="hero-title" class="hero-title" data-i18n="hero.title">说一句话，<br>三个设计方向<br>并排长出来</h1>
           <p class="hero-lead" data-i18n="hero.lead">设计工作台是 DeepSeek Harness（DSH）的开源设计插件。网页、App、小程序、海报、幻灯片在画布上一屏屏实时生成——点哪改哪，一键导出，直接转成代码。</p>
@@ -224,7 +225,7 @@
     <section class="stats" aria-label="数量" data-i18n-attr="aria-label:stats.aria">
       <div class="container">
         <dl class="stats-grid">
-          <div class="stat"><dt class="stat-num">106</dt><dd class="stat-label" data-i18n="stats.templates">套模板</dd></div>
+          <div class="stat"><dt class="stat-num">112</dt><dd class="stat-label" data-i18n="stats.templates">套模板</dd></div>
           <div class="stat"><dt class="stat-num">50</dt><dd class="stat-label" data-i18n="stats.styles">套风格</dd></div>
           <div class="stat"><dt class="stat-num">132</dt><dd class="stat-label" data-i18n="stats.components">个可交互组件</dd></div>
           <div class="stat"><dt class="stat-num">14</dt><dd class="stat-label" data-i18n="stats.kinds">种设计载体</dd></div>
@@ -243,7 +244,7 @@
 
         <div class="tabs" role="tablist" aria-label="画廊分类" data-i18n-attr="aria-label:gallery.tabsAria">
           <button class="tab is-active" role="tab" id="tab-templates" aria-controls="panel-templates" aria-selected="true" tabindex="0">
-            <span data-i18n="tab.templates">模板</span><span class="tab-count">106</span>
+            <span data-i18n="tab.templates">模板</span><span class="tab-count">112</span>
           </button>
           <button class="tab" role="tab" id="tab-kinds" aria-controls="panel-kinds" aria-selected="false" tabindex="-1">
             <span data-i18n="tab.kinds">新类型</span><span class="tab-count">v2.2</span>
@@ -265,8 +266,8 @@
         <div class="panels">
           <article class="panel is-active" role="tabpanel" id="panel-templates" aria-labelledby="tab-templates" tabindex="0">
             <div class="panel-copy">
-              <h3 data-i18n="p1.title">106 套模板，复制一份接着改</h3>
-              <p data-i18n="p1.body">素材库按类型筛：App 14、小程序 14、网页 11、幻灯片 10、海报 9、平板 9、桌面软件 9、邮件 9、嵌入式小屏 6、简历 5、单据证书 5、数据大屏 5。</p>
+              <h3 data-i18n="p1.title">112 套模板，复制一份接着改</h3>
+              <p data-i18n="p1.body">素材库按类型筛：App 15、小程序 14、网页 13、平板 11、幻灯片 10、海报 9、桌面软件 9、邮件 9、嵌入式小屏 7、简历 5、单据证书 5、数据大屏 5（含 6 套 Home Assistant 面板）。</p>
               <ul class="ticks">
                 <li data-i18n="p1.li1">点「复制模板使用」，复制到自己的设计里继续改</li>
                 <li data-i18n="p1.li2">卡片标明类型、屏数和能否商用</li>
@@ -275,7 +276,7 @@
             </div>
             <button class="zoom panel-media" type="button" data-zoom data-zoom-group="gallery" data-zoom-src="assets/templates-100.jpg" aria-label="放大查看" data-i18n-attr="aria-label:zoom.aria">
               <img src="assets/templates-100.jpg" width="1600" height="1213" loading="lazy" decoding="async"
-                   alt="素材库模板页：106 套模板按 App、小程序、网页、海报、幻灯片、嵌入式小屏等类型筛选" data-i18n-attr="alt:p1.alt">
+                   alt="素材库模板页：112 套模板按 App、小程序、网页、海报、幻灯片、嵌入式小屏与 Home Assistant 等筛选" data-i18n-attr="alt:p1.alt">
               <span class="zoom-hint" aria-hidden="true" data-i18n="zoom.hint">点击放大</span>
             </button>
           </article>
@@ -402,9 +403,9 @@
           <li class="step">
             <span class="step-num">04</span>
             <h3 data-i18n="wf.s4.title">转成代码，逐屏比对</h3>
-            <p data-i18n="wf.s4.body">一键转 React / Vue / Next.js / HTML / uni-app / 原生小程序，嵌入式屏幕转 LVGL 或 QML，并和设计稿逐屏像素比对。</p>
+            <p data-i18n="wf.s4.body">一键转 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序，嵌入式屏幕转 LVGL 或 QML，并和设计稿逐屏像素比对。</p>
             <div class="step-tags" aria-hidden="true">
-              <span class="chip-mono">React</span><span class="chip-mono">Vue</span><span class="chip-mono">uni-app</span><span class="chip-mono">LVGL</span>
+              <span class="chip-mono">React</span><span class="chip-mono">Vue</span><span class="chip-mono">Flutter</span><span class="chip-mono">LVGL</span>
             </div>
           </li>
         </ol>
@@ -442,7 +443,7 @@
           <article class="card card-code">
             <div class="card-visual">
             <div class="code-targets" aria-hidden="true">
-              <span class="chip-mono">React</span><span class="chip-mono">Vue</span><span class="chip-mono">Next.js</span><span class="chip-mono">HTML</span>
+              <span class="chip-mono">React</span><span class="chip-mono">Vue</span><span class="chip-mono">Next.js</span><span class="chip-mono">Flutter</span><span class="chip-mono">HTML</span>
               <span class="chip-mono">uni-app</span><span class="chip-mono" data-i18n="ft.code.mp">原生小程序</span><span class="chip-mono">LVGL (C)</span><span class="chip-mono">Qt Quick / QML</span>
             </div>
             <div class="diff-bar" aria-hidden="true">
@@ -496,7 +497,7 @@
             </div>
             <div class="card-body">
               <h3 data-i18n="ft.edit.title">点选、画笔、撤销重做</h3>
-              <p data-i18n="ft.edit.body">点一个元素或用画笔圈一下，说要怎么改。改过的地方标个圆点，随时撤销重做、恢复原值。</p>
+              <p data-i18n="ft.edit.body">点一个元素或用画笔圈一下，说要怎么改；也支持直接打开现有项目改 UI（含 React 18/19 源码定位），改过随时撤销重做。</p>
             </div>
           </article>
 
@@ -536,7 +537,7 @@
           <article class="card">
             <div class="card-visual">
               <div class="ds-row lib-row" aria-hidden="true">
-                <span class="lib-num">106</span><span class="lib-num">50</span><span class="lib-num">132</span><span class="lib-num">5</span>
+                <span class="lib-num">112</span><span class="lib-num">50</span><span class="lib-num">132</span><span class="lib-num">5</span>
               </div>
             </div>
             <div class="card-body">
@@ -600,7 +601,7 @@
           <ul class="ic-links">
             <li>
               <a href="https://github.com/OrderG-X/dsh-design-studio/releases/latest" target="_blank" rel="noopener">
-                <span data-i18n="in.release">最新版本</span><span class="ic-meta">v2.4.0</span>
+                <span data-i18n="in.release">最新版本</span><span class="ic-meta">v2.5.0</span>
               </a>
             </li>
             <li>
@@ -649,7 +650,7 @@
           </details>
           <details>
             <summary data-i18n="faq.q5">能转成什么代码？</summary>
-            <p data-i18n="faq.a5">React、Vue、Next.js、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。</p>
+            <p data-i18n="faq.a5">React、Vue、Next.js、Flutter、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。</p>
           </details>
           <details>
             <summary data-i18n="faq.q6">安装时连不上 npm 怎么办？</summary>
