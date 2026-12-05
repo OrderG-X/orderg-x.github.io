@@ -24,6 +24,7 @@
     'nav.workflow': 'Workflow',
     'nav.features': 'Features',
     'nav.install': 'Install',
+    'nav.changelog': 'Changelog',
     'nav.faq': 'FAQ',
     'lang.label': '中',
     'lang.aria': '切换到中文',
@@ -172,6 +173,28 @@
     'in.market': 'DSH Plugin Market',
     'in.source': 'Source',
 
+    'cl.eyebrow': 'Changelog',
+    'cl.title': 'What changed in every release',
+    'cl.lead': 'Synced from GitHub Releases. Click any version to read the full notes.',
+    'cl.filterAria': 'Filter by release series',
+    'cl.searchLabel': 'Search the changelog',
+    'cl.searchPh': 'Search versions or features, e.g. Flutter, icons, HMI',
+    'cl.all': 'All',
+    'cl.latest': 'Latest',
+    'cl.meta': 'Showing {shown} of {count} releases · updated {date}',
+    'cl.metaMatch': '{count} matching releases · showing {shown}',
+    'cl.more': 'Show all {n} releases',
+    'cl.less': 'Show fewer',
+    'cl.empty': 'No release matches “{q}”.',
+    'cl.emptySeries': 'No release in this series yet.',
+    'cl.clear': 'Clear search',
+    'cl.view': 'View {tag} on GitHub',
+    'cl.image': 'Image',
+    'cl.loading': 'Loading release history…',
+    'cl.error': 'Couldn’t load the release history here. Read it on GitHub instead.',
+    'cl.fullLog': 'Full CHANGELOG.md',
+    'cl.ghReleases': 'GitHub Releases',
+
     'faq.eyebrow': 'FAQ',
     'faq.title': 'Questions',
     'faq.q1': 'What is Design Studio?',
@@ -193,6 +216,7 @@
     'footer.notice': 'Sample designs shown are AI-generated',
     'footer.project': 'Project',
     'footer.more': 'More DSH plugins',
+    'footer.changelog': 'Changelog',
     'footer.by': 'Made by',
     'footer.license': 'MIT License',
 
@@ -205,7 +229,20 @@
   var ZH_DYNAMIC = {
     'copy.done': '已复制',
     'copy.toast': '已复制 dsh-design-studio',
-    'copy.fail': '复制失败，请手动选中复制'
+    'copy.fail': '复制失败，请手动选中复制',
+    'cl.all': '全部',
+    'cl.latest': '最新',
+    'cl.meta': '显示 {shown} / {count} 个版本 · 最近更新 {date}',
+    'cl.metaMatch': '匹配 {count} 个版本 · 显示 {shown} 个',
+    'cl.more': '展开全部 {n} 个版本',
+    'cl.less': '收起',
+    'cl.empty': '没有找到与「{q}」相关的版本。',
+    'cl.emptySeries': '这个系列暂时没有版本。',
+    'cl.clear': '清除搜索',
+    'cl.view': '在 GitHub 查看 {tag}',
+    'cl.image': '图片',
+    'cl.loading': '正在载入版本记录…',
+    'cl.error': '这里暂时无法载入版本记录，可以直接去 GitHub 查看。'
   };
 
   var TITLES = {
@@ -220,6 +257,9 @@
   function t(key) {
     if (lang === 'en' && EN[key] != null) return EN[key];
     return ZH_DYNAMIC[key] != null ? ZH_DYNAMIC[key] : (EN[key] || key);
+  }
+  function fmt(key, vars) {
+    return t(key).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? String(vars[k]) : m; });
   }
 
   function applyLang(next) {
@@ -245,6 +285,7 @@
     document.title = TITLES[lang];
     root.classList.remove('i18n-pending');
     if (lb.isOpen) lb.render();
+    if (cl) cl.render();
   }
 
   function initialLang() {
@@ -482,6 +523,531 @@
       .then(function () { if (timer) clearTimeout(timer); });
   }
 
+  /* ---------- changelog ---------- */
+  var cl = (function () {
+    var api = { render: function () {}, load: function () {} };
+    var box = document.querySelector('[data-cl]');
+    if (!box) return api;
+    function pick(sel) { return box.querySelector(sel); }
+    var els = {
+      toolbar: pick('[data-cl-toolbar]'),
+      filters: pick('[data-cl-filters]'),
+      search: pick('[data-cl-search]'),
+      meta: pick('[data-cl-meta]'),
+      list: pick('[data-cl-list]'),
+      state: pick('[data-cl-state]'),
+      stateText: pick('[data-cl-state-text]'),
+      stateActions: pick('[data-cl-state-actions]'),
+      foot: pick('[data-cl-foot]'),
+      more: pick('[data-cl-more]')
+    };
+    var LIMIT = 5;
+    var status = 'loading';
+    var data = null;
+    var series = [];
+    var filter = 'all';
+    var query = '';
+    var showAll = false;
+    var open = new Set();
+    var filterBtns = [];
+
+    /* --- tiny safe DOM helpers --- */
+    function h(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function svg(path, size) {
+      var ns = 'http://www.w3.org/2000/svg';
+      var s = document.createElementNS(ns, 'svg');
+      s.setAttribute('viewBox', '0 0 16 16');
+      s.setAttribute('width', size || 14);
+      s.setAttribute('height', size || 14);
+      s.setAttribute('aria-hidden', 'true');
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', path);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', 'currentColor');
+      p.setAttribute('stroke-width', '1.6');
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke-linejoin', 'round');
+      s.appendChild(p);
+      return s;
+    }
+    function safeUrl(href) {
+      try {
+        var u = new URL(href);
+        return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null;
+      } catch (e) { return null; }
+    }
+
+    /* text with search-hit highlighting */
+    function addText(parent, s) {
+      if (!s) return;
+      if (!query) { parent.appendChild(document.createTextNode(s)); return; }
+      var lower = s.toLowerCase();
+      var i = 0;
+      var j;
+      while ((j = lower.indexOf(query, i)) !== -1) {
+        if (j > i) parent.appendChild(document.createTextNode(s.slice(i, j)));
+        parent.appendChild(h('mark', 'cl-hit', s.slice(j, j + query.length)));
+        i = j + query.length;
+      }
+      if (i < s.length) parent.appendChild(document.createTextNode(s.slice(i)));
+    }
+    function makeLink(url, cls) {
+      var a = h('a', cls || 'cl-a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      return a;
+    }
+    /* plain text + bare http(s) URLs */
+    var BARE = /https?:\/\/[^\s<>()（）「」，。]+/g;
+    function plain(parent, s) {
+      var last = 0;
+      var m;
+      BARE.lastIndex = 0;
+      while ((m = BARE.exec(s))) {
+        var raw = m[0].replace(/[.,;:!?'"]+$/, '');
+        var url = safeUrl(raw);
+        if (!url) continue;
+        addText(parent, s.slice(last, m.index));
+        var a = makeLink(url);
+        addText(a, raw);
+        parent.appendChild(a);
+        last = m.index + raw.length;
+        BARE.lastIndex = last;
+      }
+      addText(parent, s.slice(last));
+    }
+    var RE_IMG = /^!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/;
+    var RE_LINK = /^\[((?:[^\][]|\[[^\]]*\])*)\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/;
+    var RE_EM = /^\*(?![\s*])([^*]+?)\*(?!\*)/;
+    function inline(parent, s) {
+      var i = 0;
+      var buf = '';
+      function flush() { if (buf) { plain(parent, buf); buf = ''; } }
+      while (i < s.length) {
+        var c = s.charAt(i);
+        var rest;
+        var m;
+        if (c === '\\' && /[\\`*_[\]()#!>-]/.test(s.charAt(i + 1))) { buf += s.charAt(i + 1); i += 2; continue; }
+        if (c === '`') {
+          var n = 1;
+          while (s.charAt(i + n) === '`') n++;
+          var ticks = s.substr(i, n);
+          var end = s.indexOf(ticks, i + n);
+          if (end !== -1) {
+            flush();
+            var code = h('code');
+            addText(code, s.slice(i + n, end).replace(/^ ([\s\S]*) $/, '$1'));
+            parent.appendChild(code);
+            i = end + n;
+            continue;
+          }
+        } else if (c === '*' && s.charAt(i + 1) === '*') {
+          var close = s.indexOf('**', i + 2);
+          if (close > i + 2) {
+            flush();
+            var strong = h('strong');
+            inline(strong, s.slice(i + 2, close));
+            parent.appendChild(strong);
+            i = close + 2;
+            continue;
+          }
+        } else if (c === '*') {
+          rest = s.slice(i);
+          m = RE_EM.exec(rest);
+          if (m) { flush(); var em = h('em'); inline(em, m[1]); parent.appendChild(em); i += m[0].length; continue; }
+        } else if (c === '!' && s.charAt(i + 1) === '[') {
+          m = RE_IMG.exec(s.slice(i));
+          if (m) {
+            flush();
+            var iu = safeUrl(m[2]);
+            var label = m[1] || t('cl.image');
+            if (iu) { var ia = makeLink(iu, 'cl-a cl-img'); addText(ia, label); parent.appendChild(ia); }
+            else addText(parent, label);
+            i += m[0].length;
+            continue;
+          }
+        } else if (c === '[') {
+          m = RE_LINK.exec(s.slice(i));
+          if (m) {
+            flush();
+            var lu = safeUrl(m[2]);
+            if (lu) { var la = makeLink(lu); inline(la, m[1]); parent.appendChild(la); }
+            else inline(parent, m[1]);
+            i += m[0].length;
+            continue;
+          }
+        }
+        buf += c;
+        i++;
+      }
+      flush();
+    }
+
+    /* block-level markdown → DOM (no innerHTML anywhere) */
+    var RE_FENCE = /^\s*(`{3,}|~{3,})/;
+    var RE_HR = /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/;
+    var RE_HEAD = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+    var RE_LI = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+    function renderMd(src, target) {
+      var lines = String(src || '').replace(/\r\n?/g, '\n').split('\n');
+      var para = [];
+      var stack = [];
+      var blank = false;
+      function closePara() {
+        if (!para.length) return;
+        var p = h('p');
+        inline(p, para.join(' '));
+        target.appendChild(p);
+        para = [];
+      }
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        var m = RE_FENCE.exec(line);
+        if (m) {
+          closePara(); stack = [];
+          var mark = m[1];
+          var body = [];
+          i++;
+          while (i < lines.length && lines[i].trim().indexOf(mark) !== 0) { body.push(lines[i]); i++; }
+          var pre = h('pre', 'cl-pre');
+          pre.appendChild(h('code', null, body.join('\n')));
+          target.appendChild(pre);
+          blank = false;
+          continue;
+        }
+        if (!line.trim()) { closePara(); blank = true; continue; }
+        if (RE_HR.test(line)) { closePara(); stack = []; target.appendChild(h('hr', 'cl-hr')); blank = false; continue; }
+        m = RE_HEAD.exec(line);
+        if (m) {
+          closePara(); stack = [];
+          var hd = h('h4', 'cl-h');
+          inline(hd, m[2]);
+          target.appendChild(hd);
+          blank = false;
+          continue;
+        }
+        m = RE_LI.exec(line);
+        if (m) {
+          closePara();
+          var indent = m[1].replace(/\t/g, '    ').length;
+          var ordered = /\d/.test(m[2]);
+          while (stack.length && stack[stack.length - 1].indent > indent) stack.pop();
+          var top = stack[stack.length - 1];
+          if (!top || indent > top.indent) {
+            var list = h(ordered ? 'ol' : 'ul', 'cl-ul');
+            (top && top.li ? top.li : target).appendChild(list);
+            top = { indent: indent, list: list, li: null };
+            stack.push(top);
+          }
+          var li = h('li');
+          inline(li, m[3]);
+          top.list.appendChild(li);
+          top.li = li;
+          blank = false;
+          continue;
+        }
+        // continuation of a list item
+        if (stack.length && !blank && /^\s{2,}\S/.test(line)) {
+          var cur = stack[stack.length - 1].li;
+          cur.appendChild(document.createTextNode(' '));
+          inline(cur, line.trim());
+          continue;
+        }
+        stack = [];
+        blank = false;
+        para.push(line.trim().replace(/^>\s?/, ''));
+      }
+      closePara();
+    }
+
+    /* --- bilingual helpers: show the half that matches the UI language --- */
+    function isZh(s) {
+      var c = (s.match(/[\u3400-\u9fff\uf900-\ufaff]/g) || []).length;
+      var l = (s.match(/[A-Za-z]/g) || []).length;
+      return c > 0 && c >= l * 0.25;
+    }
+    function splitBody(body) {
+      var lines = String(body || '').split('\n');
+      var parts = [[]];
+      var inFence = false;
+      lines.forEach(function (ln) {
+        if (RE_FENCE.test(ln)) inFence = !inFence;
+        if (!inFence && /^\s*---\s*$/.test(ln)) parts.push([]);
+        else parts[parts.length - 1].push(ln);
+      });
+      if (parts.length === 1) return splitList(lines);
+      if (parts.length !== 2) return null;
+      var a = parts[0].join('\n').trim();
+      var b = parts[1].join('\n').trim();
+      if (!a || !b || isZh(a) === isZh(b)) return null;
+      return isZh(a) ? { zh: a, en: b } : { zh: b, en: a };
+    }
+    /* one top-level list with all zh items first, then all en items (no --- between) */
+    function splitList(lines) {
+      var blocks = [];
+      lines.forEach(function (ln) {
+        if (/^[-*+]\s/.test(ln) || !blocks.length) blocks.push([ln]);
+        else blocks[blocks.length - 1].push(ln);
+      });
+      if (blocks.length < 2 || !/^[-*+]\s/.test(blocks[0][0])) return null;
+      var flags = blocks.map(function (b) { return isZh(b.join('\n')); });
+      var cut = flags.indexOf(!flags[0]);
+      if (cut < 1 || flags.slice(cut).some(function (f) { return f === flags[0]; })) return null;
+      var a = blocks.slice(0, cut).map(function (b) { return b.join('\n'); }).join('\n').trim();
+      var b = blocks.slice(cut).map(function (x) { return x.join('\n'); }).join('\n').trim();
+      return flags[0] ? { zh: a, en: b } : { zh: b, en: a };
+    }
+    function splitTitle(title) {
+      var parts = String(title || '').split(' / ');
+      for (var k = 1; k < parts.length; k++) {
+        var a = parts.slice(0, k).join(' / ').trim();
+        var b = parts.slice(k).join(' / ').trim();
+        if (a && b && isZh(a) !== isZh(b)) return isZh(a) ? { zh: a, en: b } : { zh: b, en: a };
+      }
+      return null;
+    }
+    function stripMd(s) {
+      return s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`#>]/g, '').replace(/^\s*[-+]\s+/, '').trim();
+    }
+    function view(rel) {
+      var split = splitBody(rel.body);
+      var body = split ? split[lang] : rel.body;
+      if (split && query && body.toLowerCase().indexOf(query) === -1) body = rel.body;
+      var ts = splitTitle(rel.title);
+      var title = ts ? ts[lang] : rel.title;
+      if (!title) {
+        var paras = String(rel.body || '').split(/\n\s*\n/).map(stripMd).filter(Boolean);
+        var want = lang === 'zh';
+        title = paras.filter(function (p) { return isZh(p) === want; })[0] || paras[0] || rel.tag;
+        title = title.split('\n')[0];
+      }
+      return { title: title, body: body };
+    }
+
+    /* --- state --- */
+    function hay(rel) {
+      if (!rel._hay) rel._hay = (rel.tag + '\n' + rel.title + '\n' + rel.body).toLowerCase();
+      return rel._hay;
+    }
+    function matches() {
+      return data.releases.filter(function (r) {
+        return (filter === 'all' || r.series === filter) && (!query || hay(r).indexOf(query) !== -1);
+      });
+    }
+    function resetOpen() {
+      open = new Set();
+      var first = matches()[0];
+      if (first) open.add(first.tag);
+    }
+
+    function setOpen(li, rel, on) {
+      var btn = li.querySelector('.cl-toggle');
+      var panel = li.querySelector('.cl-body');
+      li.classList.toggle('is-open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on && !panel.firstChild) {
+        var md = h('div', 'cl-md');
+        renderMd(view(rel).body, md);
+        panel.appendChild(md);
+      }
+      panel.hidden = !on;
+    }
+
+    function itemEl(rel, idx) {
+      var v = view(rel);
+      var id = 'cl-' + rel.tag.replace(/[^\w-]/g, '-');
+      var li = h('li', 'cl-item' + (rel.major ? ' is-major' : ''));
+      var row = h('div', 'cl-row');
+      var btn = h('button', 'cl-toggle');
+      btn.type = 'button';
+      btn.id = id + '-btn';
+      btn.setAttribute('aria-controls', id + '-body');
+      btn.appendChild(h('span', 'cl-dot')).setAttribute('aria-hidden', 'true');
+      var tag = h('span', 'cl-tag');
+      addText(tag, rel.tag);
+      btn.appendChild(tag);
+      var time = h('time', 'cl-date', rel.date || '');
+      if (rel.date) time.setAttribute('datetime', rel.date);
+      btn.appendChild(time);
+      var title = h('span', 'cl-title');
+      addText(title, v.title);
+      btn.appendChild(title);
+      if (rel === data.releases[0]) btn.appendChild(h('span', 'cl-badge', t('cl.latest')));
+      var chev = svg('m4.5 6.2 3.5 3.6 3.5-3.6');
+      chev.setAttribute('class', 'cl-chev');
+      btn.appendChild(chev);
+      btn.addEventListener('click', function () {
+        var on = !open.has(rel.tag);
+        if (on) open.add(rel.tag); else open.delete(rel.tag);
+        setOpen(li, rel, on);
+      });
+      row.appendChild(btn);
+      var url = safeUrl(rel.url);
+      if (url) {
+        var ext = makeLink(url, 'cl-ext');
+        var label = fmt('cl.view', { tag: rel.tag });
+        ext.setAttribute('aria-label', label);
+        ext.title = label;
+        ext.appendChild(svg('M6 3.5h6.5V10M12.2 3.8 4 12'));
+        row.appendChild(ext);
+      }
+      li.appendChild(row);
+      var panel = h('div', 'cl-body');
+      panel.id = id + '-body';
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-labelledby', btn.id);
+      li.appendChild(panel);
+      li.style.setProperty('--i', String(idx));
+      setOpen(li, rel, open.has(rel.tag));
+      return li;
+    }
+
+    function render() {
+      if (status !== 'ready') {
+        els.state.hidden = false;
+        els.state.classList.toggle('is-error', status === 'error');
+        els.stateText.textContent = t(status === 'error' ? 'cl.error' : 'cl.loading');
+        els.stateActions.hidden = status !== 'error';
+        return;
+      }
+      els.state.hidden = true;
+      els.toolbar.hidden = false;
+      els.meta.hidden = false;
+      els.list.hidden = false;
+      els.foot.hidden = false;
+
+      filterBtns.forEach(function (b) {
+        var key = b.getAttribute('data-series');
+        var on = key === filter;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.firstChild.textContent = key === 'all' ? t('cl.all') : key + '.x';
+      });
+
+      var list = matches();
+      var shown = showAll ? list : list.slice(0, LIMIT);
+      var frag = document.createDocumentFragment();
+      shown.forEach(function (rel, i) { frag.appendChild(itemEl(rel, i)); });
+      if (!list.length) {
+        var empty = h('li', 'cl-empty');
+        empty.appendChild(h('p', null, query ? fmt('cl.empty', { q: els.search.value.trim() }) : t('cl.emptySeries')));
+        if (query) {
+          var clear = h('button', 'cl-link cl-clear', t('cl.clear'));
+          clear.type = 'button';
+          clear.addEventListener('click', function () {
+            els.search.value = '';
+            query = '';
+            resetOpen();
+            render();
+            els.search.focus();
+          });
+          empty.appendChild(clear);
+        }
+        frag.appendChild(empty);
+      }
+      els.list.textContent = '';
+      els.list.appendChild(frag);
+
+      els.meta.textContent = query
+        ? fmt('cl.metaMatch', { count: list.length, shown: shown.length })
+        : fmt('cl.meta', { count: list.length, shown: shown.length, date: data.updatedAt || (data.releases[0] && data.releases[0].date) || '' });
+
+      var hasMore = list.length > LIMIT;
+      els.more.hidden = !hasMore;
+      els.more.textContent = showAll ? t('cl.less') : fmt('cl.more', { n: list.length });
+      els.more.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+    }
+    api.render = render;
+
+    function buildFilters() {
+      els.filters.textContent = '';
+      filterBtns = ['all'].concat(series).map(function (key) {
+        var n = key === 'all' ? data.releases.length : data.releases.filter(function (r) { return r.series === key; }).length;
+        var b = h('button', 'seg-btn cl-filter');
+        b.type = 'button';
+        b.setAttribute('data-series', key);
+        b.appendChild(h('span', null, ''));
+        b.appendChild(h('span', 'cl-count', String(n)));
+        b.addEventListener('click', function () {
+          if (filter === key) return;
+          filter = key;
+          showAll = false;
+          resetOpen();
+          render();
+        });
+        els.filters.appendChild(b);
+        return b;
+      });
+    }
+
+    function ready(json) {
+      var rels = json && Array.isArray(json.releases) ? json.releases.filter(function (r) {
+        return r && typeof r.tag === 'string';
+      }).map(function (r) {
+        return {
+          tag: r.tag,
+          date: typeof r.date === 'string' ? r.date : '',
+          title: typeof r.title === 'string' ? r.title : '',
+          series: typeof r.series === 'string' ? r.series : (r.tag.match(/^v\d+/) || [''])[0],
+          major: !!r.major,
+          url: typeof r.url === 'string' ? r.url : '',
+          body: typeof r.body === 'string' ? r.body : ''
+        };
+      }) : [];
+      if (!rels.length) { status = 'error'; render(); return; }
+      data = { releases: rels, updatedAt: typeof json.updatedAt === 'string' ? json.updatedAt : '' };
+      rels.forEach(function (r) { if (r.series && series.indexOf(r.series) === -1) series.push(r.series); });
+      buildFilters();
+      resetOpen();
+      status = 'ready';
+      render();
+    }
+
+    els.search.addEventListener('input', function () {
+      var q = els.search.value.trim().toLowerCase();
+      if (q === query) return;
+      query = q;
+      resetOpen();
+      render();
+    });
+    els.search.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && els.search.value) {
+        e.preventDefault();
+        els.search.value = '';
+        query = '';
+        resetOpen();
+        render();
+      }
+    });
+    els.more.addEventListener('click', function () {
+      showAll = !showAll;
+      render();
+      if (!showAll) {
+        var top = els.list.getBoundingClientRect().top;
+        if (top < 0) box.scrollIntoView({ block: 'start' });
+      }
+    });
+
+    api.load = function () {
+      render();
+      if (location.protocol === 'file:' || !window.fetch) { status = 'error'; render(); return; }
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+      fetch('changelog.json', { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (json) { ready(json); })
+        .catch(function () { status = 'error'; render(); })
+        .then(function () { if (timer) clearTimeout(timer); });
+    };
+    return api;
+  })();
+
   /* ---------- toggles ---------- */
   var langBtn = document.getElementById('langToggle');
   if (langBtn) {
@@ -508,4 +1074,5 @@
   if (startLang === 'en') applyLang('en');
   else root.classList.remove('i18n-pending');
   loadStars();
+  cl.load();
 })();
