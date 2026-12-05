@@ -31,7 +31,7 @@
     'theme.aria': 'Toggle light / dark theme',
     'gh.aria': 'GitHub stars',
 
-    'hero.eyebrow': 'DSH plugin · v2.5.0 · MIT open source',
+    'hero.eyebrow': 'DSH plugin · v2.6.0 · MIT open source',
     'hero.title': 'Say it once.<br>Get three directions,<br>side by side.',
     'hero.lead': 'Design Studio is an open-source design plugin for DeepSeek Harness (DSH). Web pages, apps, mini programs, posters and slides grow screen by screen on a live canvas — click to edit, export in one go, turn it into code.',
     'hero.ctaInstall': 'Install plugin',
@@ -67,12 +67,12 @@
     'tab.tryon': 'Try-on',
     'tab.showcase': 'Showcase',
 
-    'p1.title': '112 templates — copy one and keep going',
+    'p1.title': '138 templates — copy one and keep going',
     'p1.body': 'Filter the library by kind: App 15, Mini program 14, Web 13, Tablet 11, Slides 10, Poster 9, Desktop 9, Email 9, Embedded HMI 7, Resume 5, Forms & certificates 5, Dashboard 5 (incl. 6 Home Assistant panels).',
     'p1.li1': 'Hit “Copy template” to fork it into your own designs',
     'p1.li2': 'Each card shows the kind, screen count and commercial-use status',
     'p1.li3': 'Add your pick to the chat, add one line, send',
-    'p1.alt': 'Template library: 112 templates filtered by App, mini program, web, poster, slides, embedded HMI, Home Assistant and more',
+    'p1.alt': 'Template library: 138 templates filtered by App, mini program, web, poster, slides, embedded HMI, Home Assistant and more',
 
     'p2.title': 'New in v2.2: dashboards, resumes, forms & certificates',
     'p2.body': 'Dashboards render at 1920×1080, resumes lay out on A4, and quotes, order confirmations and certificates are all one prompt away.',
@@ -87,7 +87,7 @@
     'p3.li3': 'Sticky frosted header and a back-to-top button for long lists',
     'p3.alt': 'Style wall: Glass, Dark premium, Chinese elegance, Playful, Sporty energy, Pro tech style cards',
 
-    'p4.title': '132 real components you can play with',
+    'p4.title': '157 real components you can play with',
     'p4.body': 'Jelly like button, magnifying dock, clicky knob, streaming reply, floating action button, embedded HMI arc gauges & thermostats… across 14 groups, from app screens, mini programs and e-commerce to charts, AI interactions, gestures and embedded HMI.',
     'p4.li1': 'Interactive right inside the card — not a static picture',
     'p4.li2': 'Add your pick to the chat and drop it into the design',
@@ -141,7 +141,7 @@
     'ft.mock.body': 'Say “make clicks really change things” and the model writes a mock.json data source: changes stick across pages and reloads.',
     'ft.fonts.title': '18 free-for-commercial-use fonts',
     'ft.fonts.body': 'Source Han Sans / Serif, Smiley Sans, the ZCOOL family, brush kaishu and xingshu, plus Inter and other Latin faces — bundled with your exports.',
-    'ft.ds.title': '5 design guidelines · 64 placeholders',
+    'ft.ds.title': '11 design guidelines · 64 placeholders',
     'ft.ds.body': 'Create or visually edit colors, fonts, radii and notes at zero token cost, or extract from any website; plus 64 AI placeholder illustrations.',
     'ft.lib.title': 'Library & 1,506 icons, ready to use',
     'ft.lib.body': 'Templates, styles, components and design guidelines live in the Library — pick one, hit “Add to chat” and go. Plus 1,506 monochrome vector icons (110 built-in offline) picked automatically by AI.',

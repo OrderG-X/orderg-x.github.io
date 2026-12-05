@@ -4,7 +4,7 @@
 >
 > Design Studio (`dsh-design-studio`) is an MIT-licensed design plugin for DeepSeek Harness (DSH). Describe a design once and get three directions side by side; screens are generated live on a canvas, edited by clicking or pen markup (including opening existing projects with React 19 source detection), checked automatically, exported to PNG / PDF / PPT / offline HTML, and handed off as React / Vue / Next.js / Flutter / HTML / uni-app / native mini program / LVGL / QML code with per-screen pixel diffing.
 
-- Latest version: v2.5.0
+- Latest version: v2.6.0
 - License: MIT (free and open source)
 - Platforms: DSH desktop app and web app, macOS and Windows
 - Author: OrderG-X
@@ -19,11 +19,11 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 
 ## Numbers
 
-- 112 templates (套模板), filterable by kind: App 15, Mini program 14, Web 13, Tablet 11, Slides 10, Poster 9, Desktop app 9, Email 9, Embedded HMI 7, Resume 5, Forms & certificates 5, Dashboard 5 (including 6 Home Assistant dashboards: wall hub, energy, mobile companion, 86-box wall panel, architectural floorplan, homelab & NAS monitor)
+- 138 templates (套模板), filterable by 13 kinds (App, Mini program, Web, Tablet, Slides, Poster, Desktop app, Email, Embedded HMI, Resume, Forms & certificates, Dashboard, Diagram — including Home Assistant dashboards)
 - 50 style cards (套风格) in 5 mood groups (including 4 LVGL-safe embedded HMI styles), with one-click try-on
-- 132 interactive components (个可交互组件) in 14 groups (including 10 LVGL-safe embedded HMI widgets)
+- 157 interactive components (个可交互组件) in 15 groups (including animated backgrounds, micro-interactions, and 10 LVGL-safe embedded HMI widgets)
 - 1,506 monochrome SVG icons (Tabler + Phosphor, 110 built-in offline) selected automatically by AI via `find_icons` / `use_icons`
-- 5 design guidelines (套设计规范) — create, visually edit (colors, fonts, radii, notes), preview specimen, duplicate & delete at zero token cost
+- 11 design guidelines (套设计规范) — create, visually edit (colors, fonts, radii, notes), preview specimen, duplicate & delete at zero token cost
 - 64 AI placeholder illustrations (张 AI 占位示意图)
 - 18 free-for-commercial-use fonts (款免费可商用字体)
 - 14 design formats (种载体): web, app, mini program, desktop app, tablet, poster, slides (PPT), email, resume, forms & certificates, dashboard, roadmaps & mind maps, DSH plugin UI, embedded screens
@@ -47,13 +47,13 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 - Library: templates, styles (one-click try-on), interactive components, design guidelines; "Add to chat" to use any item
 - Design guidelines workbench: create from scratch, visually edit with live font preview, or extract from a website URL
 - 18 bundled free-for-commercial-use fonts (Source Han Sans / Serif, Smiley Sans, ZCOOL family, brush scripts, Inter and more)
-- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench; v2.4.0 added 1,506 curated monochrome icons (110 built-in offline), LVGL-safe embedded HMI styles, 10 interactive HMI widgets, and 6 multi-screen embedded templates; v2.5.0 cut tool schema tokens by 49% and SKILL.md by 65% via two-layer loading + focus-screen screenshots, fixed 3 sidebar drag auto-zoom bugs, added Open Existing Project & React 19 source detection, added Flutter (Dart) handoff, and published 6 Home Assistant dashboard templates
+- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench; v2.4.0 added 1,506 curated monochrome icons (110 built-in offline), LVGL-safe embedded HMI styles, 10 interactive HMI widgets, and 6 multi-screen embedded templates; v2.5.0 cut tool schema tokens by 49% and SKILL.md by 65% via two-layer loading + focus-screen screenshots, fixed 3 sidebar drag auto-zoom bugs, added Open Existing Project & React 19 source detection, added Flutter (Dart) handoff, and published 6 Home Assistant dashboard templates; v2.6.0 introduced a single persistent 52px flat top bar, 3-step template trial flow with per-template save-location control, two-level template filter popover, unified card tag chips, typography-grade StylePanel (27 properties across 5 groups), and expanded interactive components to 157 (plus 138 gallery templates & 11 guidelines)
 
 ## Links
 
 - [Website](https://orderg-x.github.io/): product site (Chinese / English)
 - [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
-- [Latest release (v2.5.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [Latest release (v2.6.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
 - [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`
 - [DSH Plugin Market](https://awesome-dsh-plugin.com): directory of DeepSeek Harness plugins
 
