@@ -60,7 +60,7 @@ Design check needs Chrome or Edge installed on the computer. Updating: from DSH 
 ## Other open-source DSH plugins by OrderG-X
 
 - [dsh-chrome-bridge](https://github.com/OrderG-X/dsh-chrome-bridge) (`dsh-chrome-bridge`, v2.2.0) — Control your real Google Chrome (logged-in tabs, snapshots, actions, network, console) with ~6x faster daemon/CDP bridge.
-- [dsh-mac-computer-use](https://github.com/OrderG-X/dsh-mac-computer-use) (`dsh-mac-computer-use`, v2.2.0) — Native macOS desktop automation CLI & DSH plugin (AX tree, verified background actions, shortcut/menu guards, container drill-down, offscreen window detection, batch actions, OCR).
+- [dsh-mac-computer-use](https://github.com/OrderG-X/dsh-mac-computer-use) (`dsh-mac-computer-use`, v2.2.1) — Native macOS desktop automation CLI & DSH plugin (AX tree + standalone read-only text readings, verified background actions, shortcut/menu guards, container drill-down, offscreen window detection, batch actions, OCR).
 - [dsh-mobile](https://github.com/OrderG-X/dsh-mobile) (`@orderg-x/dsh-mobile`, v0.6.0) — Use DSH from your phone browser with one-time QR pairing, zero-dependency native Web Push, iOS Home Screen 6-digit handoff, fixed-domain tunnels, and keep-awake.
 - [dsh-pages](https://github.com/OrderG-X/dsh-pages) (`@orderg-x/dsh-pages`, v0.4.1) — Turn answers into interactive in-chat web pages with 10 templates, action callbacks, versioning, and Design Studio handoff.
 - [dsh-video-preview](https://github.com/OrderG-X/dsh-video-preview) (`@orderg-x/dsh-video-preview`, v0.7.0) — Unified custom video/audio player in chat, theater, sidebar, and floating window with waveform scrubbing, sibling subtitles, and `look_video` inspection.
