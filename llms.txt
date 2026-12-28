@@ -1,69 +1,71 @@
 # 设计工作台 · Design Studio (dsh-design-studio)
 
-> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 DeepSeek Harness（DSH）的 MIT 开源设计插件。在设计模式里说一句要做什么，同时出 3 个设计方向并排对比；网页、App、小程序、海报、幻灯片等设计在 DSH 右侧画布上实时生成，支持直接打开现有项目修改 UI（含 React 19 源码定位），点选或画笔标注直接修改，自动设计检查，一键导出 PNG / PDF / PPT / 离线 HTML 演示，并能转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码、逐屏像素比对。
+> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 MIT 开源的 AI 设计工作台。既可在 DeepSeek Harness（DSH 0.1–0.4，v2.12.3 稳定版）右侧栏作为插件使用，也可通过 **3.0 Beta 独立版（v3.0.0-beta.1，npm `@next`）** 脱离 DSH，一键接入 Claude Code、Codex、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与任意 MCP Agent。支持在画布上实时生成多屏界面、直接打开现有前后端项目改好看（含右侧一次登录、改前对比与弹窗安全检查）、点选与画笔标注修改、自动体检、一键导出 PNG / PDF / PPT / 离线 HTML 演示，以及转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码并逐屏像素比对。
 >
-> Design Studio (`dsh-design-studio`) is an MIT-licensed design plugin for DeepSeek Harness (DSH). Describe a design once and get three directions side by side; screens are generated live on a canvas, edited by clicking or pen markup (including opening existing projects with React 19 source detection), checked automatically, exported to PNG / PDF / PPT / offline HTML, and handed off as React / Vue / Next.js / Flutter / HTML / uni-app / native mini program / LVGL / QML code with per-screen pixel diffing.
+> Design Studio (`dsh-design-studio`) is an MIT-licensed AI design workbench. Run it as a DeepSeek Harness (DSH 0.1–0.4) plugin (`v2.12.3` stable on npm `@latest`), or run **Standalone 3.0 Beta (`v3.0.0-beta.1` on npm `@next`)** without DSH across Claude Code, Codex, Cursor, OpenCode, VS Code, Windsurf, Antigravity, and any MCP/CLI agent. It renders live multi-screen designs on a canvas, restyles existing front-end and server-rendered projects (with sidebar login reuse, Before/After compare, and safe dialog checks), supports click/pen/fix-note feedback, runs automated QA, exports PNG / PDF / PPT / offline HTML demos, and hands off React / Vue / Next.js / Flutter / HTML / uni-app / native WeChat mini program / LVGL / QML code with per-screen pixel diffing.
 
-- Latest version: v2.6.0
+- Stable release (DSH plugin, npm `@latest`): v2.12.3
+- Standalone Beta (MCP / CLI / offline browser canvas, npm `@next`): v3.0.0-beta.1
 - License: MIT (free and open source)
-- Platforms: DSH desktop app and web app, macOS and Windows
+- Platforms: macOS and Windows (DSH 0.1–0.4 desktop & web; Standalone 3.0 Beta needs Node.js 20+)
+- UI Languages: Chinese (`zh`), English (`en`), Russian (`ru`)
 - Author: OrderG-X
 
 ## Install
+
+### Standalone 3.0 Beta (Claude Code / Codex / Cursor / OpenCode / VS Code / Windsurf / Antigravity / Generic MCP)
+
+```bash
+npx -y dsh-design-studio@next install codex
+```
+
+Replace `codex` with `claude`, `cursor`, `opencode`, `vscode`, `windsurf`, `antigravity`, or `generic`. Pass `--dry-run` to preview changes, `--scope project` for repo-scoped config (where supported), or `uninstall <host>` to remove cleanly. Data stays isolated in `~/.design-studio/` without touching DSH 2.x.
+
+### DSH Plugin (v2.12.3 Stable)
 
 1. 打开 DSH 左侧「插件」→「添加插件」 / In DSH, open Plugins → Add plugin.
 2. 输入 `dsh-design-studio` 安装（连不上 npm 时 DSH 自动换国内镜像） / Enter `dsh-design-studio` and install (DSH falls back to a China mirror if npm is unreachable).
 3. 点击「立即启用」，新建会话选「设计模式」即可，无需重启 DSH / Click "Enable now", then start a new session in Design mode. No DSH restart needed.
 
-Design check needs Chrome or Edge installed on the computer. Updating: from DSH 0.2.2 on, open the plugin on the Plugins page and click "Update to …".
+Design check needs Chrome or Edge installed on the computer.
 
 ## Numbers
 
-- 138 templates (套模板), filterable by 13 kinds (App, Mini program, Web, Tablet, Slides, Poster, Desktop app, Email, Embedded HMI, Resume, Forms & certificates, Dashboard, Diagram — including Home Assistant dashboards)
-- 50 style cards (套风格) in 5 mood groups (including 4 LVGL-safe embedded HMI styles), with one-click try-on
-- 157 interactive components (个可交互组件) in 15 groups (including animated backgrounds, micro-interactions, and 10 LVGL-safe embedded HMI widgets)
-- 1,506 monochrome SVG icons (Tabler + Phosphor, 110 built-in offline) selected automatically by AI via `find_icons` / `use_icons`
-- 11 design guidelines (套设计规范) — create, visually edit (colors, fonts, radii, notes), preview specimen, duplicate & delete at zero token cost
-- 64 AI placeholder illustrations (张 AI 占位示意图)
-- 18 free-for-commercial-use fonts (款免费可商用字体)
-- 14 design formats (种载体): web, app, mini program, desktop app, tablet, poster, slides (PPT), email, resume, forms & certificates, dashboard, roadmaps & mind maps, DSH plugin UI, embedded screens
+- 130 templates across all 14 core formats plus custom frames (12 recently remade templates bundled offline; includes script-free flagship apps MochiLang, Cardfolio, Miwen Vinyl, PaceSlip, plus Home Assistant & embedded HMI templates)
+- 54 style cards across 5 mood groups (all 54 bundled offline, plus 5 LVGL-safe embedded HMI styles) with live one-click try-on
+- 168 live interactive UI components (all bundled offline, searchable & extractable by AI via `find_components`)
+- 199 public-domain CC0 museum artworks from the Cleveland Museum of Art (108 cut-out objects, 25 textiles/tiles, 66 paintings/prints; SHA-256 verified on demand via `find_photos`)
+- 1,506 monochrome SVG icons (Tabler + Phosphor, 110 built-in offline) via `find_icons` / `use_icons`
+- 14 design guidelines — create, visually edit (colors, fonts, radii, notes), preview specimen, duplicate & delete at zero token cost, or extract from an existing site/project
+- 64 AI placeholder illustrations
+- 18 free-for-commercial-use fonts (SIL OFL 1.1)
+- 14 core design formats: web, app, mini program, desktop app, tablet, poster, slides (PPT), email, resume, forms & certificates, dashboard, roadmaps & mind maps, DSH plugin UI, embedded screens (plus custom `framed` shells)
 
-## Workflow
+## Highlights (v2.7 – v3.0 Beta)
 
-1. Pick a starting point or just describe it → three directions appear side by side; pick one to build the full set while named cursors (Layout / Color / Copy) draw it live on the canvas.
-2. Click an element or mark it with the pen to edit it. Text, style and page-setting edits support undo / redo (⌘Z / ⇧⌘Z). Switch page states and drive them with `mock.json` mock data.
-3. Automatic design check: text overflow and clipping, low contrast (WCAG), Dynamic Island / mini-program capsule safe areas, tap targets and text that are too small. Export PNG / PDF / PPT / offline HTML demo, or scan a QR code to preview on a real phone.
-4. One-click code handoff to React / Vue / Next.js / Flutter / HTML / uni-app / native WeChat mini program, or LVGL (C) and Qt Quick / QML for embedded screens, with per-screen pixel diffing against the design.
-
-## Features
-
-- Three directions side by side from one prompt; choose one and build the whole set
-- Live multi-cursor generation on a canvas with device frames (phone, browser, app window)
-- Click-to-select and pen markup editing; undo / redo; edited values marked and restorable
-- Page states and `mock.json` mock data that persist across pages and reloads
-- Design check with issues pinned on the page; the model also self-checks
-- Export: PNG, PDF, PPT (screen links stay clickable), offline HTML demo, QR-code phone preview
-- Code handoff with per-screen pixel comparison
-- Library: templates, styles (one-click try-on), interactive components, design guidelines; "Add to chat" to use any item
-- Design guidelines workbench: create from scratch, visually edit with live font preview, or extract from a website URL
-- 18 bundled free-for-commercial-use fonts (Source Han Sans / Serif, Smiley Sans, ZCOOL family, brush scripts, Inter and more)
-- v2.2 added dashboards (1920×1080), resumes (A4), forms & certificates; v2.2.1 added a sticky frosted header and back-to-top in the library; v2.3.0 unified "Design guidelines" naming and added the zero-token visual guidelines workbench; v2.4.0 added 1,506 curated monochrome icons (110 built-in offline), LVGL-safe embedded HMI styles, 10 interactive HMI widgets, and 6 multi-screen embedded templates; v2.5.0 cut tool schema tokens by 49% and SKILL.md by 65% via two-layer loading + focus-screen screenshots, fixed 3 sidebar drag auto-zoom bugs, added Open Existing Project & React 19 source detection, added Flutter (Dart) handoff, and published 6 Home Assistant dashboard templates; v2.6.0 introduced a single persistent 52px flat top bar, 3-step template trial flow with per-template save-location control, two-level template filter popover, unified card tag chips, typography-grade StylePanel (27 properties across 5 groups), and expanded interactive components to 157 (plus 138 gallery templates & 11 guidelines)
+- v3.0.0-beta.1 (`@next`): Standalone local single-instance daemon, offline React 18.3.1 browser canvas (420px+ narrow sidebar layout), zero-dependency MCP stdio & `design-studio` CLI, durable Outbox feedback loop, fixed 8-port preview pool with viewer & WebSocket token isolation, and one-click `install` / `uninstall` / `doctor` for 7 hosts plus generic MCP.
+- v2.12.3: DSH 0.4.x compatibility (alongside 0.1 / 0.2 / 0.3.x), host-adaptive Design mode, and per-screen viewport preservation on mixed-size canvases (v2.12.2).
+- v2.12.0: Restyle existing projects directly (front-end, server-rendered Laravel/Django/Rails/Spring/Flask, and monorepos), sign-in-once sidebar login reuse (memory only), draggable Before/After comparison, safe dialog inspection blocking write clicks & requests, and smart post-turn reload.
+- v2.11.0: 199 CC0 Cleveland Museum of Art pieces in `find_photos`, refreshed 12 offline templates, all 54 style cards bundled offline.
+- v2.9.0 – v2.9.1: Full Russian (`ru`) UI support, strong-model one-shot craft upgrade, `find_components` offline tool for all 168 components.
 
 ## Links
 
 - [Website](https://orderg-x.github.io/): product site (Chinese / English)
 - [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
-- [Latest release (v2.6.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
-- [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`
+- [Standalone 3.0 Beta Pre-release (v3.0.0-beta.1)](https://github.com/OrderG-X/dsh-design-studio/releases/tag/v3.0.0-beta.1)
+- [Standalone Host Guide](https://github.com/OrderG-X/dsh-design-studio/blob/v3/skills/ui-design/references/standalone-host.md)
+- [Latest stable release (v2.12.3)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio` (`@latest` & `@next`)
 - [DSH Plugin Market](https://awesome-dsh-plugin.com): directory of DeepSeek Harness plugins
 
 ## Other open-source DSH plugins by OrderG-X
 
-- [dsh-chrome-bridge](https://github.com/OrderG-X/dsh-chrome-bridge) (`dsh-chrome-bridge`, v2.2.0) — Control your real Google Chrome (logged-in tabs, snapshots, actions, network, console) with ~6x faster daemon/CDP bridge.
+- [dsh-chrome-bridge](https://github.com/OrderG-X/dsh-chrome-bridge) (`dsh-chrome-bridge`, v2.3.0) — Control your real Google Chrome (logged-in tabs, snapshots, actions, network, console) with a fast daemon/CDP bridge.
 - [dsh-mac-computer-use](https://github.com/OrderG-X/dsh-mac-computer-use) (`dsh-mac-computer-use`, v2.2.1, archived) — Archived macOS desktop automation CLI & DSH plugin; superseded on DSH 0.3+ by the official `@deepseek-ai/dsh-cua-bundle`.
-- [dsh-mobile](https://github.com/OrderG-X/dsh-mobile) (`@orderg-x/dsh-mobile`, v0.6.0) — Use DSH from your phone browser with one-time QR pairing, zero-dependency native Web Push, iOS Home Screen 6-digit handoff, fixed-domain tunnels, and keep-awake.
-- [dsh-pages](https://github.com/OrderG-X/dsh-pages) (`@orderg-x/dsh-pages`, v0.4.4) — Turn answers into interactive in-chat web pages with 10 templates, action callbacks, versioning, and Design Studio handoff.
-- [dsh-video-preview](https://github.com/OrderG-X/dsh-video-preview) (`@orderg-x/dsh-video-preview`, v0.7.2) — Unified custom video/audio player in chat, theater, sidebar, and floating window with waveform scrubbing, sibling subtitles, and `look_video` inspection.
+- [dsh-mobile](https://github.com/OrderG-X/dsh-mobile) (`@orderg-x/dsh-mobile`, v0.6.2) — Use DSH from your phone browser with one-time QR pairing, zero-dependency native Web Push, iOS Home Screen 6-digit handoff, fixed-domain tunnels, and keep-awake.
+- [dsh-pages](https://github.com/OrderG-X/dsh-pages) (`@orderg-x/dsh-pages`, v0.4.6) — Turn answers into interactive in-chat web pages with 10 templates, action callbacks, versioning, and Design Studio handoff.
+- [dsh-video-preview](https://github.com/OrderG-X/dsh-video-preview) (`@orderg-x/dsh-video-preview`, v0.7.4) — Unified custom video/audio player in chat, theater, sidebar, and floating window with waveform scrubbing, sibling subtitles, and `look_video` inspection.
 
 ## Optional
 

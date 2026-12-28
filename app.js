@@ -18,7 +18,7 @@
   var EN = {
     'a11y.skip': 'Skip to content',
     'brand.name': 'Design Studio',
-    'brand.aria': 'Design Studio · DSH plugin',
+    'brand.aria': 'Design Studio · AI design workbench',
     'nav.aria': 'Main',
     'nav.gallery': 'Gallery',
     'nav.workflow': 'Workflow',
@@ -31,15 +31,19 @@
     'theme.aria': 'Toggle light / dark theme',
     'gh.aria': 'GitHub stars',
 
-    'hero.eyebrow': 'DSH plugin · v2.6.0 · MIT open source',
+    'hero.eyebrow': 'v2.12.3 · v3.0 Beta · MIT',
     'hero.title': 'Say it once.<br>Get three directions,<br>side by side.',
-    'hero.lead': 'Design Studio is an open-source design plugin for DeepSeek Harness (DSH). Web pages, apps, mini programs, posters and slides grow screen by screen on a live canvas — click to edit, export in one go, turn it into code.',
-    'hero.ctaInstall': 'Install plugin',
-    'pill.aria': 'Package name',
-    'pill.label': 'Type this in DSH › Add plugin',
+    'hero.lead': 'Open-source AI design workbench. Now with Standalone 3.0 Beta — connect Claude Code, Codex, Cursor, OpenCode, VS Code, Windsurf, Antigravity or DSH to design on a live canvas, restyle existing projects, auto-check and hand off as code.',
+    'hero.ctaInstall': 'Install now',
+    'pill.aria': 'Quick install command',
+    'pill.modeAria': 'Switch install mode',
+    'pill.modeStandalone': '3.0 Beta Standalone',
+    'pill.modeDsh': 'DSH Stable',
+    'pill.labelStandalone': 'Replace codex with your agent name',
+    'pill.labelDsh': 'Type this in DSH › Add plugin',
     'copy.label': 'Copy',
     'copy.done': 'Copied',
-    'copy.toast': 'Copied dsh-design-studio',
+    'copy.toast': 'Copied {text}',
     'copy.fail': 'Copy failed — select the text manually',
     'hero.viewAria': 'Switch preview',
     'hero.viewShot': 'Canvas',
@@ -52,46 +56,46 @@
 
     'stats.aria': 'Numbers',
     'stats.templates': 'templates',
-    'stats.styles': 'styles',
+    'stats.styles': 'style cards',
     'stats.components': 'interactive components',
-    'stats.kinds': 'design formats',
+    'stats.museum': 'CC0 museum artworks',
 
     'gallery.eyebrow': 'Gallery',
     'gallery.title': 'The library and real output, in pictures',
-    'gallery.lead': 'All real screenshots from the plugin. Click to zoom, use ← → to browse.',
+    'gallery.lead': 'All real screenshots from the workbench. Click to zoom, use ← → to browse.',
     'gallery.tabsAria': 'Gallery categories',
     'tab.templates': 'Templates',
-    'tab.kinds': 'New kinds',
+    'tab.kinds': 'Formats',
     'tab.styles': 'Style wall',
     'tab.components': 'Components',
     'tab.tryon': 'Try-on',
     'tab.showcase': 'Showcase',
 
-    'p1.title': '138 templates — copy one and keep going',
-    'p1.body': 'Filter the library by kind: App 15, Mini program 14, Web 13, Tablet 11, Slides 10, Poster 9, Desktop 9, Email 9, Embedded HMI 7, Resume 5, Forms & certificates 5, Dashboard 5 (incl. 6 Home Assistant panels).',
-    'p1.li1': 'Hit “Copy template” to fork it into your own designs',
-    'p1.li2': 'Each card shows the kind, screen count and commercial-use status',
+    'p1.title': '130 templates — copy one and keep going',
+    'p1.body': 'Covers all 14 core design formats plus custom frames, including script-free flagship apps like MochiLang, Cardfolio, Miwen Vinyl and PaceSlip — with 12 recently remade templates bundled offline.',
+    'p1.li1': 'Opens in sandboxed trial mode first; click Keep only when you like it',
+    'p1.li2': 'Each card shows format, screen count and license, with live hover preview',
     'p1.li3': 'Add your pick to the chat, add one line, send',
-    'p1.alt': 'Template library: 138 templates filtered by App, mini program, web, poster, slides, embedded HMI, Home Assistant and more',
+    'p1.alt': 'Template library: 130 templates filtered by App, mini program, web, poster, slides, embedded HMI, Home Assistant and more',
 
-    'p2.title': 'New in v2.2: dashboards, resumes, forms & certificates',
-    'p2.body': 'Dashboards render at 1920×1080, resumes lay out on A4, and quotes, order confirmations and certificates are all one prompt away.',
-    'p2.li1': 'Export to PNG / PDF / PPT in one click',
-    'p2.li2': 'Click-to-edit and code handoff work just like every other kind',
-    'p2.alt': 'v2.2 new kinds: logistics dashboard, two-column resumes, quote, order confirmation and certificate',
+    'p2.title': '14 formats: dashboards, resumes, forms & embedded',
+    'p2.body': 'Dashboards render at 1920×1080, resumes lay out on A4, and quotes, certificates, roadmaps and embedded screens each preserve their own viewport on mixed-size canvases.',
+    'p2.li1': 'Export to PNG / PDF / PPT / offline HTML demo in one click',
+    'p2.li2': 'Click-to-edit, automated checks and code handoff work for every format',
+    'p2.alt': 'Formats showcase: logistics dashboard, two-column resumes, quote, order confirmation and certificate',
 
-    'p3.title': '50 style cards in 5 moods',
-    'p3.body': 'Glass, Dark premium, Chinese elegance, Playful, Pro tech, plus industrial, smart-home, medical and OLED embedded HMI cards — each pins down palette, type and corner radius.',
+    'p3.title': '54 style cards — every single one bundled offline',
+    'p3.body': 'Minimal, Tactile, Trendy, Business and Eastern moods plus 5 LVGL-safe embedded HMI styles — every sample reshot, pinning down palette, type and radii.',
     'p3.li1': 'Click “Add to chat” and the design follows that style',
-    'p3.li2': 'No style given? The model picks a card for the subject first',
+    'p3.li2': 'All 54 cards work completely offline with zero network fetch',
     'p3.li3': 'Sticky frosted header and a back-to-top button for long lists',
-    'p3.alt': 'Style wall: Glass, Dark premium, Chinese elegance, Playful, Sporty energy, Pro tech style cards',
+    'p3.alt': 'Style wall: 54 style cards covering Glass, Dark premium, Chinese elegance, Playful, Pro tech and more',
 
-    'p4.title': '157 real components you can play with',
-    'p4.body': 'Jelly like button, magnifying dock, clicky knob, streaming reply, floating action button, embedded HMI arc gauges & thermostats… across 14 groups, from app screens, mini programs and e-commerce to charts, AI interactions, gestures and embedded HMI.',
+    'p4.title': '168 offline interactive components ready to inspect or reuse',
+    'p4.body': 'Jelly like button, magnifying dock, clicky knob, liquid tab bar, embedded HMI gauges and thermostats… all shipped offline; AI fetches clean source via <code>find_components</code>.',
     'p4.li1': 'Interactive right inside the card — not a static picture',
-    'p4.li2': 'Add your pick to the chat and drop it into the design',
-    'p4.alt': 'Component library: jelly like, magnifying dock, clicky knob, streaming reply, FAB, embedded HMI controls and more',
+    'p4.li2': 'Add your pick to the chat, or let the model search and adapt it directly',
+    'p4.alt': 'Component library: 168 live interactive components including jelly like, dock, knob, FAB and embedded HMI widgets',
 
     'p5.title': 'Try a style on in one click, save when it fits',
     'p5.body': 'Pick a style in the Theme panel and all 6 screens switch at once; not right? Cancel or Restore. Flow lines on the canvas show how screens link to each other.',
@@ -120,7 +124,16 @@
     'cur.copy': 'Copy',
 
     'ft.eyebrow': 'Features',
-    'ft.title': 'Everything a design needs, in one sidebar',
+    'ft.title': 'Everything a design needs, right on the canvas',
+    'ft.hosts.narrow': '420px+ narrow sidebar',
+    'ft.hosts.title': 'Standalone 3.0 Beta for any MCP / CLI agent',
+    'ft.hosts.body': 'Runs a single-instance local daemon and offline browser canvas tuned for IDE and agent sidebars; element picks, pen markups and fix notes flow back through a durable queue — install or uninstall in one command.',
+    'ft.restyle.before': 'Before',
+    'ft.restyle.after': 'After',
+    'ft.restyle.login': 'Sign in once',
+    'ft.restyle.safe': 'Write requests blocked',
+    'ft.restyle.title': 'Restyle your existing project (v2.12)',
+    'ft.restyle.body': 'Recognizes front-end, server-rendered (Laravel / Django / Rails / Spring / Flask) and monorepo apps; reuse one sidebar login for checks, drag a Before/After divider, and inspect dialogs without triggering data writes.',
     'ft.cursors.title': 'Three directions, live multi-cursor',
     'ft.cursors.body': 'One brief, versions A / B / C side by side. Layout drags out selection boxes, Color floods in the palette, Copy types the words — you see every new block arrive.',
     'ft.code.mp': 'Native mini program',
@@ -141,10 +154,10 @@
     'ft.mock.body': 'Say “make clicks really change things” and the model writes a mock.json data source: changes stick across pages and reloads.',
     'ft.fonts.title': '18 free-for-commercial-use fonts',
     'ft.fonts.body': 'Source Han Sans / Serif, Smiley Sans, the ZCOOL family, brush kaishu and xingshu, plus Inter and other Latin faces — bundled with your exports.',
-    'ft.ds.title': '11 design guidelines · 64 placeholders',
-    'ft.ds.body': 'Create or visually edit colors, fonts, radii and notes at zero token cost, or extract from any website; plus 64 AI placeholder illustrations.',
-    'ft.lib.title': 'Library & 1,506 icons, ready to use',
-    'ft.lib.body': 'Templates, styles, components and design guidelines live in the Library — pick one, hit “Add to chat” and go. Plus 1,506 monochrome vector icons (110 built-in offline) picked automatically by AI.',
+    'ft.ds.title': '199 museum artworks · 14 design guidelines',
+    'ft.ds.body': 'Public-domain CC0 works from the Cleveland Museum of Art (cut-out objects, textiles, paintings — ready to ship), plus 14 zero-token visual guidelines and 64 AI placeholders.',
+    'ft.lib.title': 'Library, 1,506 icons & ZH / EN / RU UI',
+    'ft.lib.body': 'Templates, all 54 offline style cards and 168 offline components live in the Library; paired with 1,506 monochrome icons (110 built in) and full Chinese, English and Russian interfaces.',
     'ft.kinds.title': '14 design formats',
     'ft.kinds.body': 'Phones, browsers and app windows, each in its own device frame.',
     'kind.web': 'Web',
@@ -162,14 +175,26 @@
     'kind.embedded': 'Embedded screen',
 
     'in.eyebrow': 'Install',
-    'in.title': 'Three steps. No restart.',
+    'in.title': 'One command for your agent, or stay in DSH',
+    'in.modeAria': 'Install mode',
+    'in.modeStandalone': 'Standalone 3.0 Beta',
+    'in.modeDsh': 'DSH Plugin v2.12.3',
+    'in.st1': 'Pick your agent and run the one-line command in your terminal (sets up MCP and the <code>ui-design</code> skill; pass <code>--dry-run</code> to preview)',
+    'in.st2': 'Ask your agent to open the canvas, or run <code>design-studio ui</code>, and open the local URL in your sidebar preview or browser',
+    'in.st3': 'Pick elements, draw markup or leave fix notes on the canvas — feedback flows straight back to your agent; run <code>uninstall</code> anytime to clean up',
+    'in.stNote': 'Works on macOS and Windows with Node.js 20+. Data stays isolated in <code>~/.design-studio/</code> without touching DSH 2.x. Design check needs Chrome or Edge.',
     'in.s1': 'In DSH, open <b>Plugins</b> on the left → <b>Add plugin</b>',
     'in.s2': 'Enter <code>dsh-design-studio</code> and install (falls back to a China mirror if npm is unreachable)',
     'in.s3': 'Click <b>Enable now</b>, then start a new session in <b>Design mode</b>',
-    'in.note': 'Works in the DSH desktop app and web app on Mac and Windows. Design check needs Chrome or Edge installed.',
+    'in.note': 'Works on macOS and Windows with DSH 0.1 / 0.2 / 0.3.x / 0.4.x desktop and web apps. No restart needed. Design check needs Chrome or Edge.',
     'in.cardAria': 'Install details',
-    'in.pkg': 'PACKAGE',
-    'in.release': 'Latest release',
+    'in.pickHost': 'PICK YOUR AGENT (3.0 BETA · @NEXT)',
+    'in.hostListAria': 'Choose an agent host',
+    'in.hostGeneric': 'Generic MCP',
+    'in.pkg': 'DSH PACKAGE (STABLE · @LATEST)',
+    'in.beta': '3.0 Beta Pre-release',
+    'in.release': 'DSH Stable',
+    'in.guide': 'Standalone host guide',
     'in.market': 'DSH Plugin Market',
     'in.source': 'Source',
 
@@ -178,9 +203,10 @@
     'cl.lead': 'Synced from GitHub Releases. Click any version to read the full notes.',
     'cl.filterAria': 'Filter by release series',
     'cl.searchLabel': 'Search the changelog',
-    'cl.searchPh': 'Search versions or features, e.g. Flutter, icons, HMI',
+    'cl.searchPh': 'Search: Codex, museum, Flutter',
     'cl.all': 'All',
     'cl.latest': 'Latest',
+    'cl.beta': 'Beta',
     'cl.meta': 'Showing {shown} of {count} releases · updated {date}',
     'cl.metaMatch': '{count} matching releases · showing {shown}',
     'cl.more': 'Show all {n} releases',
@@ -198,21 +224,23 @@
     'faq.eyebrow': 'FAQ',
     'faq.title': 'Questions',
     'faq.q1': 'What is Design Studio?',
-    'faq.a1': 'Design Studio (package <code>dsh-design-studio</code>) is an MIT-licensed design plugin for DeepSeek Harness (DSH). In Design mode, describe what you want and web pages, apps, mini programs, posters, slides and more are generated live on the canvas on the right — click to edit, export images and documents, or turn them into front-end code.',
+    'faq.a1': 'Design Studio (package <code>dsh-design-studio</code>) is an MIT-licensed AI design workbench. Use it as a DeepSeek Harness (DSH) sidebar plugin (v2.12.3 stable), or run Standalone 3.0 Beta with Claude Code, Codex, Cursor, OpenCode, VS Code, Windsurf, Antigravity or any MCP agent to generate screens, restyle existing projects, export deliverables and hand off code.',
+    'faq.q8': 'Which agents does Standalone 3.0 Beta support? Will it affect DSH?',
+    'faq.a8': 'One-click setup covers Claude Code, Codex, Cursor, OpenCode, VS Code, Windsurf, Antigravity and generic MCP. It ships on npm <code>@next</code> and stores data in <code>~/.design-studio/</code>, keeping DSH <code>2.12.3</code> and <code>~/.dsh/</code> completely untouched.',
     'faq.q2': 'Is it free?',
-    'faq.a2': 'The plugin itself is MIT open source and free to use; the source is on GitHub. Designs are generated with the model you configured in DSH.',
+    'faq.a2': 'The workbench itself is MIT open source and free to use; the source is on GitHub. Designs are generated with the model configured in your agent or DSH.',
     'faq.q3': 'Which platforms are supported?',
-    'faq.a3': 'The DSH desktop app and web app on Mac and Windows. No DSH restart needed after install. Design check needs Chrome or Edge on your computer.',
+    'faq.a3': 'macOS and Windows. The DSH plugin supports DSH 0.1–0.4 desktop and web apps with no restart; Standalone 3.0 Beta needs Node.js 20+. Design check needs Chrome or Edge on your computer.',
     'faq.q4': 'What can I design?',
-    'faq.a4': '14 formats: web, app, mini program, desktop app, tablet, poster, slides, email, resume, forms & certificates, dashboard, roadmaps & mind maps, plus DSH plugin UI and embedded screens.',
+    'faq.a4': '14 formats: web, app, mini program, desktop app, tablet, poster, slides, email, resume, forms & certificates, dashboard, roadmaps & mind maps, plus DSH plugin UI and embedded screens — and you can open existing front-end or server-rendered projects to restyle them.',
     'faq.q5': 'What code can it produce?',
     'faq.a5': 'React, Vue, Next.js, Flutter and plain HTML; mini programs to uni-app or native WeChat mini program; embedded screens to LVGL (C) or Qt Quick / QML. Every screen is then pixel-diffed against the design.',
     'faq.q6': 'npm is unreachable during install — now what?',
-    'faq.a6': 'DSH switches to a China mirror automatically. Just enter <code>dsh-design-studio</code> as usual.',
+    'faq.a6': 'DSH switches to a China mirror automatically. For Standalone 3.0 Beta, point npm to a mirror registry before running npx, or download <code>dsh-design-studio.tgz</code> from the GitHub Pre-release.',
     'faq.q7': 'How do I update?',
-    'faq.a7': 'From DSH 0.2.2 on, open Design Studio on the Plugins page and click “Update to …”.',
+    'faq.a7': 'From DSH 0.2.2 on, click “Update to …” on the Plugins page. For Standalone 3.0 Beta, re-run <code>npx -y dsh-design-studio@next install &lt;host&gt;</code> to refresh the config and upgrade the daemon smoothly.',
 
-    'footer.tag': 'An open-source design plugin for DeepSeek Harness.',
+    'footer.tag': 'Open-source AI design workbench for DSH and MCP agents.',
     'footer.notice': 'Sample designs shown are AI-generated',
     'footer.project': 'Project',
     'footer.more': 'More DSH plugins',
@@ -227,11 +255,14 @@
   };
 
   var ZH_DYNAMIC = {
+    'pill.labelStandalone': '替换 codex 为你的 Agent 名',
+    'pill.labelDsh': '在 DSH「添加插件」中输入',
     'copy.done': '已复制',
-    'copy.toast': '已复制 dsh-design-studio',
+    'copy.toast': '已复制 {text}',
     'copy.fail': '复制失败，请手动选中复制',
     'cl.all': '全部',
     'cl.latest': '最新',
+    'cl.beta': 'Beta',
     'cl.meta': '显示 {shown} / {count} 个版本 · 最近更新 {date}',
     'cl.metaMatch': '匹配 {count} 个版本 · 显示 {shown} 个',
     'cl.more': '展开全部 {n} 个版本',
@@ -245,9 +276,52 @@
     'cl.error': '这里暂时无法载入版本记录，可以直接去 GitHub 查看。'
   };
 
+  var HOSTS = {
+    codex: {
+      cmd: 'npx -y dsh-design-studio@next install codex',
+      zh: '默认用户级安装；加 --scope project 可仅装进当前仓库，加 --dry-run 先预览。',
+      en: 'Installs at user scope by default; add --scope project for this repo or --dry-run to preview.'
+    },
+    claude: {
+      cmd: 'npx -y dsh-design-studio@next install claude',
+      zh: '自动注册 Claude Code MCP 服务与 ui-design 技能；支持 --scope project 与 --dry-run。',
+      en: 'Registers the MCP server and ui-design skill in Claude Code; supports --scope project and --dry-run.'
+    },
+    cursor: {
+      cmd: 'npx -y dsh-design-studio@next install cursor',
+      zh: '合并写入 Cursor mcp.json（保留已有服务）；支持 --scope project 与 --dry-run。',
+      en: 'Merges into Cursor mcp.json without overwriting existing servers; supports --scope project.'
+    },
+    opencode: {
+      cmd: 'npx -y dsh-design-studio@next install opencode',
+      zh: '写入 OpenCode v2 的 opencode.json 本地 MCP 项；支持用户级与 --scope project。',
+      en: 'Writes a local server entry into OpenCode v2 opencode.json at user or --scope project level.'
+    },
+    vscode: {
+      cmd: 'npx -y dsh-design-studio@next install vscode',
+      zh: '支持 macOS / Windows / Linux 用户级与工作区 .vscode/mcp.json（--scope project）。',
+      en: 'Supports user mcp.json across macOS / Windows / Linux and workspace .vscode/mcp.json (--scope project).'
+    },
+    windsurf: {
+      cmd: 'npx -y dsh-design-studio@next install windsurf',
+      zh: '用户级安装，写入 ~/.codeium/windsurf/mcp_config.json 并部署 ui-design 技能。',
+      en: 'User-scope install writing ~/.codeium/windsurf/mcp_config.json and the bundled ui-design skill.'
+    },
+    antigravity: {
+      cmd: 'npx -y dsh-design-studio@next install antigravity',
+      zh: '写入 ~/.gemini/config/（用户级）或 .agents/（--scope project），保留与 Codex 共用的项目技能。',
+      en: 'Writes ~/.gemini/config/ (user) or .agents/ (--scope project), preserving shared Codex project skills.'
+    },
+    generic: {
+      cmd: 'npx -y dsh-design-studio@next install generic',
+      zh: '打印标准 MCP stdio JSON 片段，可直接贴进任意支持 MCP 的客户端配置。',
+      en: 'Prints a standard MCP stdio JSON snippet you can paste into any MCP-compatible host.'
+    }
+  };
+
   var TITLES = {
     zh: document.title,
-    en: 'Design Studio — open-source design plugin for DeepSeek Harness (DSH)'
+    en: 'Design Studio — open-source AI design workbench for DSH, Codex, Claude Code & MCP agents'
   };
 
   var zhCache = new Map();      // element -> original innerHTML
@@ -284,6 +358,8 @@
     root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
     document.title = TITLES[lang];
     root.classList.remove('i18n-pending');
+    if (typeof syncHeroInstall === 'function') syncHeroInstall();
+    if (typeof syncHost === 'function') syncHost();
     if (lb.isOpen) lb.render();
     if (cl) cl.render();
   }
@@ -336,18 +412,106 @@
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var timer;
     btn.addEventListener('click', function () {
-      copyText(btn.getAttribute('data-copy')).then(function (ok) {
+      var payload = btn.getAttribute('data-copy') || '';
+      copyText(payload).then(function (ok) {
         if (!ok) { toast(t('copy.fail')); return; }
         var label = btn.querySelector('[data-i18n="copy.label"]');
         btn.classList.add('is-copied');
         if (label) label.textContent = t('copy.done');
-        toast(t('copy.toast'));
+        toast(fmt('copy.toast', { text: payload }));
         clearTimeout(timer);
         timer = setTimeout(function () {
           btn.classList.remove('is-copied');
           if (label) label.innerHTML = lang === 'en' ? EN['copy.label'] : (zhCache.get(label) || '复制');
         }, 1600);
       });
+    });
+  });
+
+  /* ---------- hero quick-install switcher ---------- */
+  var heroInstallMode = 'standalone';
+  var heroInstallBtns = Array.prototype.slice.call(document.querySelectorAll('[data-hero-install]'));
+  var heroInstallCode = document.querySelector('[data-hero-install-code]');
+  var heroInstallCopy = document.querySelector('[data-hero-install-copy]');
+  var heroInstallLabel = document.querySelector('[data-hero-install-label]');
+  function syncHeroInstall() {
+    var isStandalone = heroInstallMode === 'standalone';
+    var cmd = isStandalone ? HOSTS[activeHost].cmd : 'dsh-design-studio';
+    heroInstallBtns.forEach(function (b) {
+      var on = b.getAttribute('data-hero-install') === heroInstallMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (heroInstallCode) heroInstallCode.textContent = cmd;
+    if (heroInstallCopy) heroInstallCopy.setAttribute('data-copy', cmd);
+    if (heroInstallLabel) heroInstallLabel.textContent = t(isStandalone ? 'pill.labelStandalone' : 'pill.labelDsh');
+  }
+  heroInstallBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      heroInstallMode = btn.getAttribute('data-hero-install') === 'dsh' ? 'dsh' : 'standalone';
+      syncHeroInstall();
+    });
+  });
+
+  /* ---------- install mode & host tabs ---------- */
+  var installMode = 'standalone';
+  var activeHost = 'codex';
+  var installModeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-install-mode]'));
+  var hostTabs = Array.prototype.slice.call(document.querySelectorAll('[data-host]'));
+  var hostCmdEl = document.querySelector('[data-host-cmd]');
+  var hostCopyEl = document.querySelector('[data-host-copy]');
+  var hostHintEl = document.querySelector('[data-host-hint]');
+
+  function syncInstallMode() {
+    installModeBtns.forEach(function (b) {
+      var on = b.getAttribute('data-install-mode') === installMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-install-pane]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-install-pane') !== installMode;
+    });
+    document.querySelectorAll('[data-card-pane]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-card-pane') !== installMode;
+    });
+  }
+  installModeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      installMode = btn.getAttribute('data-install-mode') === 'dsh' ? 'dsh' : 'standalone';
+      syncInstallMode();
+    });
+  });
+
+  function syncHost(focus) {
+    var info = HOSTS[activeHost] || HOSTS.codex;
+    hostTabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-host') === activeHost;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    });
+    if (hostCmdEl) hostCmdEl.textContent = info.cmd;
+    if (hostCopyEl) hostCopyEl.setAttribute('data-copy', info.cmd);
+    if (hostHintEl) hostHintEl.textContent = lang === 'en' ? info.en : info.zh;
+    if (heroInstallMode === 'standalone') syncHeroInstall();
+  }
+  hostTabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () {
+      activeHost = tab.getAttribute('data-host');
+      syncHost(false);
+    });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = hostTabs[(i + 1) % hostTabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = hostTabs[(i - 1 + hostTabs.length) % hostTabs.length];
+      else if (e.key === 'Home') next = hostTabs[0];
+      else if (e.key === 'End') next = hostTabs[hostTabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        activeHost = next.getAttribute('data-host');
+        syncHost(true);
+      }
     });
   });
 
@@ -878,7 +1042,8 @@
       var title = h('span', 'cl-title');
       addText(title, v.title);
       btn.appendChild(title);
-      if (rel === data.releases[0]) btn.appendChild(h('span', 'cl-badge', t('cl.latest')));
+      if (rel.prerelease) btn.appendChild(h('span', 'cl-badge cl-badge-beta', t('cl.beta')));
+      else if (rel === data.latestStable) btn.appendChild(h('span', 'cl-badge', t('cl.latest')));
       var chev = svg('m4.5 6.2 3.5 3.6 3.5-3.6');
       chev.setAttribute('class', 'cl-chev');
       btn.appendChild(chev);
@@ -996,12 +1161,14 @@
           title: typeof r.title === 'string' ? r.title : '',
           series: typeof r.series === 'string' ? r.series : (r.tag.match(/^v\d+/) || [''])[0],
           major: !!r.major,
+          prerelease: !!r.prerelease,
           url: typeof r.url === 'string' ? r.url : '',
           body: typeof r.body === 'string' ? r.body : ''
         };
       }) : [];
       if (!rels.length) { status = 'error'; render(); return; }
-      data = { releases: rels, updatedAt: typeof json.updatedAt === 'string' ? json.updatedAt : '' };
+      var latestStable = rels.find(function (r) { return !r.prerelease; }) || rels[0];
+      data = { releases: rels, latestStable: latestStable, updatedAt: typeof json.updatedAt === 'string' ? json.updatedAt : '' };
       rels.forEach(function (r) { if (r.series && series.indexOf(r.series) === -1) series.push(r.series); });
       buildFilters();
       resetOpen();
@@ -1073,6 +1240,9 @@
   var startLang = initialLang();
   if (startLang === 'en') applyLang('en');
   else root.classList.remove('i18n-pending');
+  syncInstallMode();
+  syncHost(false);
+  syncHeroInstall();
   loadStars();
   cl.load();
 })();
