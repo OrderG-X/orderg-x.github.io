@@ -1,27 +1,27 @@
 # 设计工作台 · Design Studio (dsh-design-studio)
 
-> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 MIT 开源的 AI 设计工作台。既可在 DeepSeek Harness（DSH 0.1–0.4，v2.12.3 稳定版）右侧栏作为插件使用，也可通过 **3.0 Beta 独立版（v3.0.0-beta.1，npm `@next`）** 脱离 DSH，一键接入 Claude Code、Codex、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与任意 MCP Agent。支持在画布上实时生成多屏界面、直接打开现有前后端项目改好看（含右侧一次登录、改前对比与弹窗安全检查）、点选与画笔标注修改、自动体检、一键导出 PNG / PDF / PPT / 离线 HTML 演示，以及转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码并逐屏像素比对。
+> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 MIT 开源的 AI 设计工作台。**3.0 正式版（`v3.0.0`）** 既可脱离 DSH 一键接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与任意 MCP Agent，也完整兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式。支持在画布上实时生成多屏界面、直接打开现有前后端项目改好看（含右侧一次登录、改前对比与弹窗安全检查）、点选与画笔标注修改、页面/修复便签、自动体检、一键导出 PNG / PDF / PPT / 离线 HTML 演示，以及转成 React / Vue / Next.js / Flutter / HTML / uni-app / 原生小程序 / LVGL / QML 代码并逐屏像素比对。
 >
-> Design Studio (`dsh-design-studio`) is an MIT-licensed AI design workbench. Run it as a DeepSeek Harness (DSH 0.1–0.4) plugin (`v2.12.3` stable on npm `@latest`), or run **Standalone 3.0 Beta (`v3.0.0-beta.1` on npm `@next`)** without DSH across Claude Code, Codex, Cursor, OpenCode, VS Code, Windsurf, Antigravity, and any MCP/CLI agent. It renders live multi-screen designs on a canvas, restyles existing front-end and server-rendered projects (with sidebar login reuse, Before/After compare, and safe dialog checks), supports click/pen/fix-note feedback, runs automated QA, exports PNG / PDF / PPT / offline HTML demos, and hands off React / Vue / Next.js / Flutter / HTML / uni-app / native WeChat mini program / LVGL / QML code with per-screen pixel diffing.
+> Design Studio (`dsh-design-studio`) is an MIT-licensed AI design workbench. **Design Studio 3.0 (`v3.0.0`)** runs standalone without DSH across Codex, Claude Code, Cursor, OpenCode, VS Code, Windsurf, Antigravity, and any MCP/CLI agent while staying fully compatible as a DeepSeek Harness (DSH 0.1–0.4) plugin. It renders live multi-screen designs on a canvas, restyles existing front-end and server-rendered projects (with sidebar login reuse, Before/After compare, and safe dialog checks), supports click/pen/fix-note feedback, runs automated QA, exports PNG / PDF / PPT / offline HTML demos, and hands off React / Vue / Next.js / Flutter / HTML / uni-app / native WeChat mini program / LVGL / QML code with per-screen pixel diffing.
 
-- Stable release (DSH plugin, npm `@latest`): v2.12.3
-- Standalone Beta (MCP / CLI / offline browser canvas, npm `@next`): v3.0.0-beta.1
+- Latest release (Standalone MCP/CLI + DSH plugin, npm `@latest`): v3.0.0
+- Legacy 2.x archive: v2.12.3 (`dsh-design-studio@2.12.3` / GitHub Releases)
 - License: MIT (free and open source)
-- Platforms: macOS and Windows (DSH 0.1–0.4 desktop & web; Standalone 3.0 Beta needs Node.js 20+)
+- Platforms: macOS, Windows, and Linux x64/ARM64 (Standalone 3.0 needs Node.js 20+; DSH plugin supports DSH 0.1–0.4 desktop & web on macOS and Windows)
 - UI Languages: Chinese (`zh`), English (`en`), Russian (`ru`)
 - Author: OrderG-X
 
 ## Install
 
-### Standalone 3.0 Beta (Claude Code / Codex / Cursor / OpenCode / VS Code / Windsurf / Antigravity / Generic MCP)
+### Standalone 3.0 (Codex / Claude Code / Cursor / OpenCode / VS Code / Windsurf / Antigravity / Generic MCP)
 
 ```bash
-npx -y dsh-design-studio@next install codex
+npx -y dsh-design-studio install codex
 ```
 
-Replace `codex` with `claude`, `cursor`, `opencode`, `vscode`, `windsurf`, `antigravity`, or `generic`. Pass `--dry-run` to preview changes, `--scope project` for repo-scoped config (where supported), or `uninstall <host>` to remove cleanly. Data stays isolated in `~/.design-studio/` without touching DSH 2.x.
+Replace `codex` with `claude`, `cursor`, `opencode`, `vscode`, `windsurf`, `antigravity`, or `generic`. Pass `--dry-run` to preview changes, `--scope project` for repo-scoped config (where supported), or `uninstall <host>` to remove cleanly. Data stays isolated in `~/.design-studio/`.
 
-### DSH Plugin (v2.12.3 Stable)
+### DSH Plugin
 
 1. 打开 DSH 左侧「插件」→「添加插件」 / In DSH, open Plugins → Add plugin.
 2. 输入 `dsh-design-studio` 安装（连不上 npm 时 DSH 自动换国内镜像） / Enter `dsh-design-studio` and install (DSH falls back to a China mirror if npm is unreachable).
@@ -41,9 +41,9 @@ Design check needs Chrome or Edge installed on the computer.
 - 18 free-for-commercial-use fonts (SIL OFL 1.1)
 - 14 core design formats: web, app, mini program, desktop app, tablet, poster, slides (PPT), email, resume, forms & certificates, dashboard, roadmaps & mind maps, DSH plugin UI, embedded screens (plus custom `framed` shells)
 
-## Highlights (v2.7 – v3.0 Beta)
+## Highlights (v2.7 – v3.0)
 
-- v3.0.0-beta.1 (`@next`): Standalone local single-instance daemon, offline React 18.3.1 browser canvas (420px+ narrow sidebar layout), zero-dependency MCP stdio & `design-studio` CLI, durable Outbox feedback loop, fixed 8-port preview pool with viewer & WebSocket token isolation, and one-click `install` / `uninstall` / `doctor` for 7 hosts plus generic MCP.
+- v3.0.0: Standalone 3.0 GA (local single-instance daemon, offline React 18.3.1 browser canvas for 420px+ narrow sidebars, zero-dependency MCP stdio & `design-studio` CLI, durable Outbox feedback loop, fixed 8-port preview pool, one-click `install` / `uninstall` / `doctor` for 7 hosts plus generic MCP, verified across macOS/Windows/Linux x64 & ARM64), page/fix notes & rich text editing, and full DSH 0.1–0.4 compatibility.
 - v2.12.3: DSH 0.4.x compatibility (alongside 0.1 / 0.2 / 0.3.x), host-adaptive Design mode, and per-screen viewport preservation on mixed-size canvases (v2.12.2).
 - v2.12.0: Restyle existing projects directly (front-end, server-rendered Laravel/Django/Rails/Spring/Flask, and monorepos), sign-in-once sidebar login reuse (memory only), draggable Before/After comparison, safe dialog inspection blocking write clicks & requests, and smart post-turn reload.
 - v2.11.0: 199 CC0 Cleveland Museum of Art pieces in `find_photos`, refreshed 12 offline templates, all 54 style cards bundled offline.
@@ -53,10 +53,10 @@ Design check needs Chrome or Edge installed on the computer.
 
 - [Website](https://orderg-x.github.io/): product site (Chinese / English)
 - [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
-- [Standalone 3.0 Beta Pre-release (v3.0.0-beta.1)](https://github.com/OrderG-X/dsh-design-studio/releases/tag/v3.0.0-beta.1)
-- [Standalone Host Guide](https://github.com/OrderG-X/dsh-design-studio/blob/v3/skills/ui-design/references/standalone-host.md)
-- [Latest stable release (v2.12.3)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
-- [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio` (`@latest` & `@next`)
+- [Latest release (v3.0.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [Standalone Host Guide](https://github.com/OrderG-X/dsh-design-studio/blob/main/skills/ui-design/references/standalone-host.md)
+- [Legacy 2.x archive (v2.12.3)](https://github.com/OrderG-X/dsh-design-studio/releases/tag/v2.12.3): final 2.x DSH release
+- [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`
 - [DSH Plugin Market](https://awesome-dsh-plugin.com): directory of DeepSeek Harness plugins
 
 ## Other open-source DSH plugins by OrderG-X
