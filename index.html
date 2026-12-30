@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>设计工作台 · Design Studio — 开源 AI 设计工作台（DSH + 全主流 Agent）</title>
-  <meta name="description" content="设计工作台（dsh-design-studio）是 MIT 开源 AI 设计工作台：3.0 正式版支持一键接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与 DeepSeek Harness（DSH）。一句话出设计、改现有旧项目、自动体检，一键导出 PNG / PDF / PPT，转成 React / Vue / Next.js / Flutter / uni-app / LVGL / QML 代码。内置 130 套模板、54 张风格卡、168 个组件、199 件 CC0 博物馆真素材与 1,506 个图标。">
+  <meta name="description" content="设计工作台（dsh-design-studio）是 MIT 开源 AI 设计工作台：v3.1.0 原生嵌入 Codex / Claude Code 右侧面板（零 localhost 地址栏、双向直发、开发服务器实时镜像），一键支持 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与 DeepSeek Harness（DSH）。一句话出设计、改现有旧项目、自动体检、一键导出并转成 9 种代码。">
   <meta name="keywords" content="设计工作台, Design Studio, dsh-design-studio, MCP, Claude Code, Codex, Cursor, OpenCode, VS Code, Windsurf, Antigravity, DeepSeek Harness, DSH 插件, AI 设计, AI UI 设计, 设计转代码, 小程序设计, App 设计, 网页设计, 海报设计, 幻灯片, 数据大屏, 简历模板, Home Assistant, Flutter, LVGL, QML, uni-app, React, Vue, Next.js">
   <meta name="author" content="OrderG-X">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="设计工作台 · Design Studio">
   <meta property="og:url" content="https://orderg-x.github.io/">
   <meta property="og:title" content="设计工作台 · Design Studio — 开源 AI 设计工作台（DSH + 全主流 Agent）">
-  <meta property="og:description" content="3.0 正式版现已上线：支持 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与 DSH。画布实时生成界面、改现有旧项目、自动体检、转成代码。">
+  <meta property="og:description" content="v3.1.0 现已上线：Codex / Claude Code 原生右侧插件面板（零 localhost 地址栏），一键支持 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与 DSH。画布实时生成界面、改现有旧项目、自动体检、转成代码。">
   <meta property="og:image" content="https://orderg-x.github.io/assets/hero.jpg">
   <meta property="og:image:width" content="1080">
   <meta property="og:image:height" content="1002">
@@ -28,8 +28,8 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@OrderG_X">
-  <meta name="twitter:title" content="设计工作台 · Design Studio 3.0 — Codex, Claude Code, Cursor &amp; DSH">
-  <meta name="twitter:description" content="支持 Claude Code / Codex / Cursor / OpenCode / VS Code / Windsurf / Antigravity 与 DSH。130 套模板、54 套风格、168 个组件、199 件博物馆真素材、1,506 个图标，改旧项目、一键导出、转代码。MIT 开源。">
+  <meta name="twitter:title" content="设计工作台 · Design Studio 3.1 — Native Codex / Claude Plugin &amp; DSH">
+  <meta name="twitter:description" content="原生嵌入 Codex / Claude 右侧面板（零 localhost 地址栏），支持 Cursor / OpenCode / VS Code / Windsurf / Antigravity 与 DSH。130 套模板、54 套风格、168 个组件、199 件博物馆真素材、改旧项目、一键导出、转代码。MIT 开源。">
   <meta name="twitter:image" content="https://orderg-x.github.io/assets/hero.jpg">
 
   <script>
@@ -60,12 +60,12 @@
         "@id": "https://orderg-x.github.io/#software",
         "name": "设计工作台 · Design Studio",
         "alternateName": ["dsh-design-studio", "DSH Design Studio", "设计工作台"],
-        "description": "MIT 开源 AI 设计工作台（dsh-design-studio v3.0.0）：支持脱离 DSH 独立运行（一键接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP）并完整兼容 DeepSeek Harness（DSH 0.1–0.4）。画布实时生成网页、App、小程序、海报、幻灯片与嵌入式 HMI，支持改现有旧项目（一次登录、改前对比、弹窗安全检查）、点选与画笔标注、便签流转、自动体检、一键导出与转成 9 种代码逐屏像素比对。",
+        "description": "MIT 开源 AI 设计工作台（dsh-design-studio v3.1.0）：Codex / Claude Code 原生右侧插件面板（MCP Apps ui://，零 localhost 地址栏、画布双向直发、开发服务器实时镜像），纯终端宿主无地址栏独立窗口，一键支持 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP，并完整兼容 DeepSeek Harness（DSH 0.1–0.4）。",
         "url": "https://orderg-x.github.io/",
         "applicationCategory": "DesignApplication",
-        "applicationSubCategory": "AI Design Workbench · MCP / CLI / DSH Plugin",
+        "applicationSubCategory": "AI Design Workbench · Native Plugin / MCP Apps / DSH Plugin",
         "operatingSystem": "macOS, Windows, Linux",
-        "softwareVersion": "3.0.0",
+        "softwareVersion": "3.1.0",
         "downloadUrl": "https://www.npmjs.com/package/dsh-design-studio",
         "installUrl": "https://www.npmjs.com/package/dsh-design-studio",
         "releaseNotes": "https://github.com/OrderG-X/dsh-design-studio/releases",
@@ -83,7 +83,7 @@
           "https://orderg-x.github.io/assets/showcase.jpg"
         ],
         "featureList": [
-          "独立版 3.0：脱离 DSH，一行命令接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP",
+          "原生插件 3.1：Codex / Claude Code 直嵌右侧面板（零 localhost 地址栏、画布直发、开发服务器实时镜像），纯终端弹无地址栏独立窗口，一行命令支持 7 大 Agent 与通用 MCP",
           "手上的旧项目直接改好看：支持前端、后端渲染与多应用仓库、右侧一次登录复用、改前对比与弹窗安全检查",
           "一句话同时出 3 个设计方向并排对比，实时多光标在画布上生成界面",
           "点选元素、画笔标注与便签直接修改，支持撤销重做、状态切换与 mock.json 模拟数据",
@@ -110,10 +110,10 @@
         "@type": "FAQPage",
         "@id": "https://orderg-x.github.io/#faq",
         "mainEntity": [
-          { "@type": "Question", "name": "设计工作台是什么？", "acceptedAnswer": { "@type": "Answer", "text": "设计工作台（包名 dsh-design-studio）是 MIT 开源的 AI 设计工作台，3.0 正式版既可脱离 DSH 一键接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与任意 MCP Agent，也完整兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式，在画布上实时生成界面、改现有旧项目、自动体检并转成代码。" } },
-          { "@type": "Question", "name": "独立版 3.0 支持哪些工具？还能下老版 2.x 吗？", "acceptedAnswer": { "@type": "Answer", "text": "原生一键支持 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP，运行 npx -y dsh-design-studio install <工具名> 即可接入，数据独立存于 ~/.design-studio/。如需保留纯 2.x 版本，可随时安装 dsh-design-studio@2.12.3 或从 GitHub Releases 下载 v2.12.3。" } },
+          { "@type": "Question", "name": "设计工作台是什么？", "acceptedAnswer": { "@type": "Answer", "text": "设计工作台（包名 dsh-design-studio）是 MIT 开源的 AI 设计工作台，v3.1.0 原生嵌入 Codex / Claude Code 右侧插件面板（零 localhost 地址栏、双向直发与开发服务器实时镜像），也一键接入 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与任意 MCP Agent，并完整兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式。" } },
+          { "@type": "Question", "name": "3.1 原生插件与独立版支持哪些工具？还能下老版 2.x 吗？", "acceptedAnswer": { "@type": "Answer", "text": "Codex 与 Claude Code 直装原生插件（右侧零地址栏面板），Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP 均可一行命令接入（纯终端自动弹无地址栏独立窗口），数据独立存于 ~/.design-studio/。如需保留纯 2.x 版本，可随时安装 dsh-design-studio@2.12.3 或从 GitHub Releases 下载 v2.12.3。" } },
           { "@type": "Question", "name": "要付费吗？", "acceptedAnswer": { "@type": "Answer", "text": "工作台本身 MIT 开源、免费使用，源码在 GitHub。生成设计时用的是你在当前 Agent 或 DSH 里配置的模型。" } },
-          { "@type": "Question", "name": "支持哪些系统？", "acceptedAnswer": { "@type": "Answer", "text": "独立版 3.0 支持 macOS、Windows 和 Linux（x64 / ARM64，需 Node.js 20 及以上）；DSH 插件兼容 macOS 与 Windows 上的 DSH 0.1–0.4 桌面版与网页版。「设计检查」需要电脑装有 Chrome、Chromium 或 Edge。" } },
+          { "@type": "Question", "name": "支持哪些系统？", "acceptedAnswer": { "@type": "Answer", "text": "3.1 独立版支持 macOS、Windows 和 Linux（x64 / ARM64，需 Node.js 20 及以上）；DSH 插件兼容 macOS 与 Windows 上的 DSH 0.1–0.4 桌面版与网页版。「设计检查」与开发服务器实时镜像需要电脑装有 Chrome、Chromium 或 Edge。" } },
           { "@type": "Question", "name": "能做哪些类型的设计？", "acceptedAnswer": { "@type": "Answer", "text": "共 14 种载体：网页、App、小程序、桌面软件、平板、海报、幻灯片、邮件、简历、单据证书、数据大屏、路线图与导图，以及 DSH 插件界面和嵌入式小屏，也支持直接打开现有项目改版。" } },
           { "@type": "Question", "name": "能转成什么代码？", "acceptedAnswer": { "@type": "Answer", "text": "React、Vue、Next.js、Flutter、纯 HTML；小程序可转 uni-app 或微信原生小程序；嵌入式屏幕可转 LVGL（C）或 Qt Quick / QML。转完会和设计稿逐屏像素比对。" } },
           { "@type": "Question", "name": "安装时连不上 npm 怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "DSH 安装会自动换国内镜像；独立版也可在运行 npx 前配置国内 npm registry，或直接下载 GitHub Release 里的 dsh-design-studio.tgz。" } },
@@ -168,10 +168,10 @@
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">v3.0.0 正式版 · Codex / Claude / DSH · MIT</span>
+            <span data-i18n="hero.eyebrow">v3.1.0 原生插件 · 零地址栏右侧画布 · MIT</span>
           </p>
           <h1 id="hero-title" class="hero-title" data-i18n="hero.title">说一句话，<br>三个设计方向<br>并排长出来</h1>
-          <p class="hero-lead" data-i18n="hero.lead">开源 AI 设计工作台。3.0 正式版支持脱离 DSH 一键接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf 与 Antigravity，在右侧画布实时画图、改现有旧项目、自动体检并转成代码。</p>
+          <p class="hero-lead" data-i18n="hero.lead">开源 AI 设计工作台。v3.1.0 原生嵌入 Codex / Claude Code 右侧面板（零 localhost 地址栏、双向直发、开发服务器实时镜像），也一键接入 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与 DSH，实时画图、改现有旧项目并转成代码。</p>
 
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#install">
@@ -188,7 +188,7 @@
           <div class="install-pill" role="group" aria-label="快捷安装命令" data-i18n-attr="aria-label:pill.aria">
             <div class="pill-head">
               <div class="seg pill-seg" role="group" aria-label="切换安装方式" data-i18n-attr="aria-label:pill.modeAria">
-                <button type="button" class="seg-btn is-active" data-hero-install="standalone" aria-pressed="true" data-i18n="pill.modeStandalone">独立版 3.0</button>
+                <button type="button" class="seg-btn is-active" data-hero-install="standalone" aria-pressed="true" data-i18n="pill.modeStandalone">原生插件 3.1</button>
                 <button type="button" class="seg-btn" data-hero-install="dsh" aria-pressed="false" data-i18n="pill.modeDsh">DSH 插件</button>
               </div>
               <span class="pill-label" data-hero-install-label data-i18n="pill.labelStandalone">替换 codex 为你的 Agent 名</span>
@@ -442,14 +442,14 @@
                 <span class="host-tile is-dsh">DSH</span>
               </div>
               <div class="host-bar" aria-hidden="true">
-                <span class="chip-mono">MCP stdio</span>
-                <span class="chip-mono">CLI</span>
-                <span class="chip-mono" data-i18n="ft.hosts.narrow">420px+ 窄栏适配</span>
+                <span class="chip-mono">MCP Apps</span>
+                <span class="chip-mono" data-i18n="ft.hosts.native">原生插件</span>
+                <span class="chip-mono" data-i18n="ft.hosts.narrow">零 localhost 地址栏</span>
               </div>
             </div>
             <div class="card-body">
-              <h3 data-i18n="ft.hosts.title">脱离 DSH，全主流 Agent 都能用（3.0）</h3>
-              <p data-i18n="ft.hosts.body">自带单实例本地守护进程与离线浏览器画布壳，适配各 IDE 与客户端右侧预览栏；点选、画笔标注和便签经持久化队列回流给 Agent，一行命令即装即卸。</p>
+              <h3 data-i18n="ft.hosts.title">原生嵌入 Codex / Claude 右侧栏，全主流 Agent 通用（3.1）</h3>
+              <p data-i18n="ft.hosts.body">Codex 与 Claude Code 直装原生插件，画布直接嵌进右侧面板、告别 localhost 地址栏，点选与修改直发当前对话；开发服务器走实时镜像保留登录与热更新，纯终端宿主自动弹无地址栏独立窗口。</p>
             </div>
           </article>
 
@@ -637,7 +637,7 @@
             <h2 id="install-title" class="section-title" data-i18n="in.title">一条命令接入你的 Agent，或留在 DSH</h2>
           </header>
           <div class="seg install-mode-seg" role="group" aria-label="安装模式" data-i18n-attr="aria-label:in.modeAria">
-            <button type="button" class="seg-btn is-active" data-install-mode="standalone" aria-pressed="true" data-i18n="in.modeStandalone">独立版 3.0</button>
+            <button type="button" class="seg-btn is-active" data-install-mode="standalone" aria-pressed="true" data-i18n="in.modeStandalone">原生插件 3.1</button>
             <button type="button" class="seg-btn" data-install-mode="dsh" aria-pressed="false" data-i18n="in.modeDsh">DSH 插件</button>
           </div>
         </div>
@@ -646,11 +646,11 @@
           <div>
             <div data-install-pane="standalone">
               <ol class="install-steps">
-                <li><span class="is-num">1</span><p data-i18n="in.st1">点选你的 Agent，在终端运行一键安装命令（自动配置 MCP 与 <code>ui-design</code> 技能，加 <code>--dry-run</code> 可预览）</p></li>
-                <li><span class="is-num">2</span><p data-i18n="in.st2">开始对话让模型打开画布，或运行 <code>design-studio ui</code>，把本机地址开在右侧预览栏或浏览器中</p></li>
-                <li><span class="is-num">3</span><p data-i18n="in.st3">在画布里点选元素、画笔圈注或发便签，修改要求实时回流给 Agent；随时可用 <code>uninstall</code> 干净卸载</p></li>
+                <li><span class="is-num">1</span><p data-i18n="in.st1">点选你的 Agent，在终端运行一键安装命令（Codex / Claude 直装原生插件并自动从 3.0 迁移去重，加 <code>--dry-run</code> 可预览）</p></li>
+                <li><span class="is-num">2</span><p data-i18n="in.st2">对话里直接让模型打开画布：Codex / Claude 在右侧原生面板零地址栏直开，纯终端运行 <code>design-studio ui</code> 弹无地址栏独立窗口</p></li>
+                <li><span class="is-num">3</span><p data-i18n="in.st3">在画布里点选元素、画笔圈注或发便签，修改要求直发当前对话或经持久化队列回流；随时可用 <code>uninstall</code> 干净卸载</p></li>
               </ol>
-              <p class="install-note" data-i18n="in.stNote">支持 macOS、Windows 与 Linux（x64 / ARM64），需 Node.js 20 及以上。数据独立保存在 <code>~/.design-studio/</code>。「设计检查」需要本机装有 Chrome、Chromium 或 Edge。</p>
+              <p class="install-note" data-i18n="in.stNote">支持 macOS、Windows 与 Linux（x64 / ARM64），需 Node.js 20 及以上。数据独立保存在 <code>~/.design-studio/</code>。「设计检查」与开发服务器实时镜像需要本机装有 Chrome、Chromium 或 Edge。</p>
             </div>
 
             <div data-install-pane="dsh" hidden>
@@ -665,7 +665,7 @@
 
           <aside class="install-card" aria-label="安装信息" data-i18n-attr="aria-label:in.cardAria">
             <div data-card-pane="standalone">
-              <p class="ic-label" data-i18n="in.pickHost">选择宿主（3.0 正式版 · 一键接入）</p>
+              <p class="ic-label" data-i18n="in.pickHost">选择宿主（v3.1.0 · 一键接入）</p>
               <div class="host-tabs" role="tablist" aria-label="选择要接入的 Agent" data-i18n-attr="aria-label:in.hostListAria">
                 <button type="button" class="host-tab is-active" role="tab" aria-selected="true" tabindex="0" data-host="codex">Codex</button>
                 <button type="button" class="host-tab" role="tab" aria-selected="false" tabindex="-1" data-host="claude">Claude Code</button>
@@ -684,7 +684,7 @@
                   <span data-i18n="copy.label">复制</span>
                 </button>
               </div>
-              <p class="ic-hint" data-host-hint>默认用户级安装；加 --scope project 可仅装进当前仓库，加 --dry-run 先预览。</p>
+              <p class="ic-hint" data-host-hint>直装 Codex 原生插件（右侧零地址栏面板，自动清理 3.0 旧条目），支持 --dry-run 预览。</p>
             </div>
 
             <div data-card-pane="dsh" hidden>
@@ -702,7 +702,7 @@
             <ul class="ic-links">
               <li>
                 <a href="https://github.com/OrderG-X/dsh-design-studio/releases/latest" target="_blank" rel="noopener">
-                  <span data-i18n="in.release">3.0 正式版发布</span><span class="ic-meta">v3.0.0</span>
+                  <span data-i18n="in.release">3.1 正式版发布</span><span class="ic-meta">v3.1.0</span>
                 </a>
               </li>
               <li>
@@ -782,11 +782,11 @@
         <div class="faq">
           <details>
             <summary data-i18n="faq.q1">设计工作台是什么？</summary>
-            <p data-i18n="faq.a1">设计工作台（包名 <code>dsh-design-studio</code>）是 MIT 开源的 AI 设计工作台。3.0 正式版既可脱离 DSH 一键接入 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP，也完整兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式，在画布上实时生成界面、改现有旧项目、导出文档或转成代码。</p>
+            <p data-i18n="faq.a1">设计工作台（包名 <code>dsh-design-studio</code>）是 MIT 开源的 AI 设计工作台。v3.1.0 原生嵌入 Codex / Claude Code 右侧插件面板（零 <code>localhost</code> 地址栏、双向直发与开发服务器实时镜像），也一键接入 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP，并完整兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式。</p>
           </details>
           <details>
-            <summary data-i18n="faq.q8">独立版 3.0 支持哪些工具？还能下老版 2.x 吗？</summary>
-            <p data-i18n="faq.a8">原生一键支持 Codex、Claude Code、Cursor、OpenCode、VS Code、Windsurf、Antigravity 及通用 MCP，数据独立存在 <code>~/.design-studio/</code>。如需保留纯 2.x 版本，可随时安装 <code>dsh-design-studio@2.12.3</code> 或在 GitHub Releases 下载 <code>v2.12.3</code>。</p>
+            <summary data-i18n="faq.q8">3.1 原生插件与独立版支持哪些工具？还能下老版 2.x 吗？</summary>
+            <p data-i18n="faq.a8">Codex 与 Claude Code 直装原生插件（右侧零地址栏面板），Cursor、OpenCode、VS Code、Windsurf、Antigravity 与通用 MCP 均可一键接入（纯终端自动弹无地址栏独立窗口），数据独立存在 <code>~/.design-studio/</code>。如需保留纯 2.x 版本，可随时安装 <code>dsh-design-studio@2.12.3</code> 或在 GitHub Releases 下载 <code>v2.12.3</code>。</p>
           </details>
           <details>
             <summary data-i18n="faq.q2">要付费吗？</summary>
@@ -794,7 +794,7 @@
           </details>
           <details>
             <summary data-i18n="faq.q3">支持哪些系统？</summary>
-            <p data-i18n="faq.a3">独立版 3.0 支持 macOS、Windows 与 Linux（x64 / ARM64，需 Node.js 20 及以上）；DSH 插件支持 macOS 和 Windows 上的 DSH 0.1–0.4 桌面版和网页版，装好不用重启。「设计检查」需要电脑装有 Chrome、Chromium 或 Edge。</p>
+            <p data-i18n="faq.a3">3.1 独立版支持 macOS、Windows 与 Linux（x64 / ARM64，需 Node.js 20 及以上）；DSH 插件支持 macOS 和 Windows 上的 DSH 0.1–0.4 桌面版和网页版，装好不用重启。「设计检查」与开发服务器实时镜像需要电脑装有 Chrome、Chromium 或 Edge。</p>
           </details>
           <details>
             <summary data-i18n="faq.q4">能做哪些类型的设计？</summary>
