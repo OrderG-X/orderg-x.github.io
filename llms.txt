@@ -1,25 +1,25 @@
 # 设计工作台 · Design Studio (dsh-design-studio)
 
-> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 MIT 开源的 AI 设计工作台。**v3.1.0 正式版**提供 Codex / Claude Code 原生插件与通用 MCP Apps（`ui://`）右侧面板（零 `localhost` 地址栏、画布直发、开发服务器无头 Chromium 实时镜像），纯终端宿主自动拉起无地址栏独立窗口，一键支持 Cursor、OpenCode、VS Code、Windsurf、Antigravity 与任意 MCP Agent，同时完整兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式。
+> 设计工作台（Design Studio，npm 包名 `dsh-design-studio`）是 MIT 开源的 AI 设计工作台。**v3.2.0 正式版**的画布直接开在 Codex、Antigravity 和 Grok Build 桌面版（原 Cursor）的侧边面板（没有 `localhost` 地址栏，要求回到当前对话），命令行工具用没有地址栏的独立窗口，一条命令接入 Claude Code、OpenCode、VS Code、Windsurf 与任意 MCP 工具，同时兼容 DeepSeek Harness（DSH 0.1–0.4）插件模式。
 >
-> Design Studio (`dsh-design-studio`) is an MIT-licensed AI design workbench. **Design Studio 3.1 (`v3.1.0`)** ships native Codex & Claude Code plugin manifests and a self-contained MCP Apps (`ui://design-studio/canvas`) right-hand panel (zero `localhost` address bar, direct two-way `ui/message` send & draft, sandboxed `srcdoc` with read-only asset gateway, and headless Chromium CDP live mirroring for real dev servers), plus a frameless `--app=` window for CLI hosts, while staying 100% compatible as a DeepSeek Harness (DSH 0.1–0.4) plugin.
+> Design Studio (`dsh-design-studio`) is an MIT-licensed AI design workbench. **Design Studio 3.2 (`v3.2.0`)** opens its canvas in the side panel of Codex, Antigravity and Grok Build desktop (formerly Cursor, Agents Window), with no `localhost` address bar and with feedback going back to the current chat. Command-line agents such as Claude Code and the Grok Build TUI use a separate window without an address bar, VS Code shows the canvas in the chat, and it still works as a DeepSeek Harness (DSH 0.1–0.4) plugin.
 
-- Latest release (Native Plugin / MCP Apps + DSH plugin, npm `@latest`): v3.1.0
+- Latest release (native plugins / MCP + DSH plugin, npm `@latest`): v3.2.0
 - Legacy 2.x archive: v2.12.3 (`dsh-design-studio@2.12.3` / GitHub Releases)
 - License: MIT (free and open source)
-- Platforms: macOS, Windows, and Linux x64/ARM64 (Standalone 3.1 needs Node.js 20+; DSH plugin supports DSH 0.1–0.4 desktop & web on macOS and Windows)
+- Platforms: macOS, Windows, and Linux x64/ARM64 (Standalone 3.2 needs Node.js 20+; DSH plugin supports DSH 0.1–0.4 desktop & web on macOS and Windows)
 - UI Languages: Chinese (`zh`), English (`en`), Russian (`ru`)
 - Author: OrderG-X
 
 ## Install
 
-### Native Plugin & Standalone 3.1 (Codex / Claude Code / Cursor / OpenCode / VS Code / Windsurf / Antigravity / Generic MCP)
+### Native Plugin & Standalone 3.2 (Codex / Antigravity / Grok Build / Claude Code / OpenCode / VS Code / Windsurf / Generic MCP)
 
 ```bash
 npx -y dsh-design-studio install codex
 ```
 
-Replace `codex` with `claude`, `cursor`, `opencode`, `vscode`, `windsurf`, `antigravity`, or `generic`. Pass `--dry-run` to preview changes, `--scope project` for repo-scoped config (where supported), or `uninstall <host>` to remove cleanly. Data stays isolated in `~/.design-studio/`.
+Replace `codex` with `grok` (desktop and TUI; `cursor` also works for the desktop app), `claude`, `opencode`, `vscode`, `windsurf`, `antigravity`, or `generic`. Pass `--dry-run` to preview changes, `--scope project` for repo-scoped config (where supported), or `uninstall <host>` to remove cleanly. Data stays isolated in `~/.design-studio/`.
 
 ### DSH Plugin
 
@@ -41,8 +41,9 @@ Design check needs Chrome or Edge installed on the computer.
 - 18 free-for-commercial-use fonts (SIL OFL 1.1)
 - 14 core design formats: web, app, mini program, desktop app, tablet, poster, slides (PPT), email, resume, forms & certificates, dashboard, roadmaps & mind maps, DSH plugin UI, embedded screens (plus custom `framed` shells)
 
-## Highlights (v2.7 – v3.1)
+## Highlights (v2.7 – v3.2)
 
+- v3.2.0: Native plugins for Grok Build (desktop, formerly Cursor, and TUI) and Antigravity. The full canvas opens in the agent's own panel with no address bar; dev-server pages and designs by others are static in the Grok Build panel. Canvases reconnect after a plugin restart, "Edit text" and "Style" act on the selected element at once, and moving to the plugin removes the old MCP entry.
 - v3.1.0: Native Codex & Claude Code plugin manifests (`.agents/plugins/marketplace.json`, `.codex-plugin/`, `.claude-plugin/`, `plugin.json`) with automatic 3.0 → 3.1 migration; self-contained MCP Apps (`ui://design-studio/canvas`) native right-hand panel with zero `localhost` address bar, direct `ui/message` send & draft, atomic single-channel delivery ledger, read-only capability-token asset gateway, headless Chromium CDP live dev-server mirroring (`live-view.js`), and frameless Chromium `--app=` window for CLI hosts — 100% compatible with DSH 0.1–0.4 and preserving legacy `v2.12.3`.
 - v3.0.0: Standalone 3.0 GA (local single-instance daemon, offline React 18.3.1 browser canvas for 420px+ narrow sidebars, zero-dependency MCP stdio & `design-studio` CLI, durable Outbox feedback loop, fixed 8-port preview pool, one-click `install` / `uninstall` / `doctor` for 7 hosts plus generic MCP, verified across macOS/Windows/Linux x64 & ARM64), page/fix notes & rich text editing, and full DSH 0.1–0.4 compatibility.
 - v2.12.3: DSH 0.4.x compatibility (alongside 0.1 / 0.2 / 0.3.x), host-adaptive Design mode, and per-screen viewport preservation on mixed-size canvases (v2.12.2).
@@ -54,7 +55,7 @@ Design check needs Chrome or Edge installed on the computer.
 
 - [Website](https://orderg-x.github.io/): product site (Chinese / English)
 - [GitHub repository](https://github.com/OrderG-X/dsh-design-studio): source code, README, issues
-- [Latest release (v3.1.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
+- [Latest release (v3.2.0)](https://github.com/OrderG-X/dsh-design-studio/releases/latest): release notes and package download
 - [Standalone Host Guide](https://github.com/OrderG-X/dsh-design-studio/blob/main/skills/ui-design/references/standalone-host.md)
 - [Legacy 2.x archive (v2.12.3)](https://github.com/OrderG-X/dsh-design-studio/releases/tag/v2.12.3): final 2.x DSH release
 - [npm package](https://www.npmjs.com/package/dsh-design-studio): `dsh-design-studio`

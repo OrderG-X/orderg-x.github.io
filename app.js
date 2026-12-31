@@ -31,13 +31,13 @@
     'theme.aria': 'Toggle light / dark theme',
     'gh.aria': 'GitHub stars',
 
-    'hero.eyebrow': 'v3.1.0 · Native Side Panel · MIT',
+    'hero.eyebrow': 'v3.2.0 · Native Side Panel · MIT',
     'hero.title': 'Say it once.<br>Get three directions,<br>side by side.',
-    'hero.lead': 'Open-source AI design workbench. Design Studio 3.1 embeds natively in Codex & Claude Code side panels (no localhost address bar, direct two-way send, live dev-server mirror) and connects to Cursor, OpenCode, VS Code, Windsurf, Antigravity or DSH.',
+    'hero.lead': 'Open-source AI design workbench. The canvas opens in the side panel of Codex, Antigravity and Grok Build desktop (formerly Cursor), with no address bar, and your notes go back to the same chat. Claude Code, OpenCode, VS Code, Windsurf and DSH work too.',
     'hero.ctaInstall': 'Install now',
     'pill.aria': 'Quick install command',
     'pill.modeAria': 'Switch install mode',
-    'pill.modeStandalone': 'Native Plugin 3.1',
+    'pill.modeStandalone': 'Native Plugin 3.2',
     'pill.modeDsh': 'DSH Plugin',
     'pill.labelStandalone': 'Replace codex with your agent name',
     'pill.labelDsh': 'Type this in DSH › Add plugin',
@@ -127,8 +127,8 @@
     'ft.title': 'Everything a design needs, right on the canvas',
     'ft.hosts.native': 'Native plugin',
     'ft.hosts.narrow': 'No localhost bar',
-    'ft.hosts.title': 'Native Codex / Claude side panel, works in every agent (3.1)',
-    'ft.hosts.body': 'Installs as a native Codex / Claude Code plugin via MCP Apps (ui://) — zero localhost address bar, direct canvas-to-chat feedback, live CDP mirroring for dev servers, and a frameless app window for CLI hosts.',
+    'ft.hosts.title': 'Native panel in Codex, Antigravity and Grok Build (3.2)',
+    'ft.hosts.body': 'Installs as a native plugin and opens the canvas in the agent’s own panel, with no localhost address bar. What you select or write goes back to the current chat. Command-line agents such as Claude Code get a separate window without an address bar.',
     'ft.restyle.before': 'Before',
     'ft.restyle.after': 'After',
     'ft.restyle.login': 'Sign in once',
@@ -178,10 +178,10 @@
     'in.eyebrow': 'Install',
     'in.title': 'One command for your agent, or stay in DSH',
     'in.modeAria': 'Install mode',
-    'in.modeStandalone': 'Native Plugin 3.1',
+    'in.modeStandalone': 'Native Plugin 3.2',
     'in.modeDsh': 'DSH Plugin',
-    'in.st1': 'Pick your agent and run the one-line command (installs the native Codex / Claude plugin and auto-migrates from 3.0; pass <code>--dry-run</code> to preview)',
-    'in.st2': 'Ask your agent to open the canvas — Codex / Claude open natively inside the right panel with no address bar; CLI hosts open a frameless app window via <code>design-studio ui</code>',
+    'in.st1': 'Pick your agent and run the one-line command. Codex, Antigravity and Grok Build get a native plugin, and older entries are cleaned up. Add <code>--dry-run</code> to preview',
+    'in.st2': 'Ask your agent to open the canvas. Codex, Antigravity and Grok Build desktop open it in their own panel; command-line agents open a separate window with <code>design-studio ui</code>',
     'in.st3': 'Pick elements, draw markup or leave fix notes on the canvas — feedback sends straight into the chat or via the durable queue; run <code>uninstall</code> anytime to clean up',
     'in.stNote': 'Works on macOS, Windows and Linux (x64 / ARM64) with Node.js 20+. Data stays isolated in <code>~/.design-studio/</code>. Design check and live dev-server mirroring need Chrome, Chromium or Edge.',
     'in.s1': 'In DSH, open <b>Plugins</b> on the left → <b>Add plugin</b>',
@@ -189,11 +189,11 @@
     'in.s3': 'Click <b>Enable now</b>, then start a new session in <b>Design mode</b>',
     'in.note': 'Works on macOS and Windows with DSH 0.1 / 0.2 / 0.3.x / 0.4.x desktop and web apps. No restart needed. Design check needs Chrome or Edge.',
     'in.cardAria': 'Install details',
-    'in.pickHost': 'PICK YOUR AGENT (v3.1.0 · ONE-CLICK)',
+    'in.pickHost': 'PICK YOUR AGENT (v3.2.0 · ONE-CLICK)',
     'in.hostListAria': 'Choose an agent host',
     'in.hostGeneric': 'Generic MCP',
     'in.pkg': 'DSH PACKAGE (@LATEST)',
-    'in.release': 'Release 3.1',
+    'in.release': 'Release 3.2',
     'in.legacy': 'Legacy 2.x archive',
     'in.guide': 'Standalone host guide',
     'in.market': 'DSH Plugin Market',
@@ -225,21 +225,21 @@
     'faq.eyebrow': 'FAQ',
     'faq.title': 'Questions',
     'faq.q1': 'What is Design Studio?',
-    'faq.a1': 'Design Studio (package <code>dsh-design-studio</code>) is an MIT-licensed AI design workbench. Design Studio 3.1 embeds natively in Codex and Claude Code side panels (MCP Apps <code>ui://</code>, no <code>localhost</code> address bar, direct feedback, live dev-server mirror), connects to Cursor, OpenCode, VS Code, Windsurf, Antigravity or any MCP agent, and stays fully compatible as a DeepSeek Harness (DSH 0.1–0.4) plugin.',
-    'faq.q8': 'Which agents does 3.1 support? Can I still get legacy 2.x?',
-    'faq.a8': 'Codex and Claude Code install as native right-panel plugins (no address bar), and Cursor, OpenCode, VS Code, Windsurf, Antigravity and generic MCP connect in one command (frameless app window for CLI hosts), with isolated storage in <code>~/.design-studio/</code>. If you need legacy 2.x, install <code>dsh-design-studio@2.12.3</code> or download <code>v2.12.3</code> from GitHub Releases anytime.',
+    'faq.a1': 'Design Studio (package <code>dsh-design-studio</code>) is an MIT-licensed AI design workbench. In 3.2 the canvas opens in the side panel of Codex, Antigravity and Grok Build desktop (formerly Cursor), with no <code>localhost</code> address bar. It also connects to Claude Code, OpenCode, VS Code, Windsurf or any MCP agent, and still works as a DeepSeek Harness (DSH 0.1–0.4) plugin.',
+    'faq.q8': 'Which agents does 3.2 support? Can I still get legacy 2.x?',
+    'faq.a8': 'Codex, Antigravity and Grok Build (desktop and TUI) install as native plugins. Claude Code, OpenCode, VS Code, Windsurf and generic MCP connect in one command. The canvas opens in a side panel in Codex, Antigravity and Grok Build desktop, inside the chat in VS Code, and in a separate window elsewhere. In Grok Build desktop use the Agents Window; the editor window is not supported. Data stays in <code>~/.design-studio/</code>. If you need legacy 2.x, install <code>dsh-design-studio@2.12.3</code> or download <code>v2.12.3</code> from GitHub Releases anytime.',
     'faq.q2': 'Is it free?',
     'faq.a2': 'The workbench itself is MIT open source and free to use; the source is on GitHub. Designs are generated with the model configured in your agent or DSH.',
     'faq.q3': 'Which platforms are supported?',
-    'faq.a3': 'Design Studio 3.1 supports macOS, Windows and Linux (x64 / ARM64) with Node.js 20+. The DSH plugin supports DSH 0.1–0.4 desktop and web apps on macOS and Windows with no restart. Design check and live dev-server mirroring need Chrome, Chromium or Edge.',
+    'faq.a3': 'Design Studio 3.2 supports macOS, Windows and Linux (x64 / ARM64) with Node.js 20+. The DSH plugin supports DSH 0.1–0.4 desktop and web apps on macOS and Windows with no restart. Design check and live dev-server mirroring need Chrome, Chromium or Edge.',
     'faq.q4': 'What can I design?',
     'faq.a4': '14 formats: web, app, mini program, desktop app, tablet, poster, slides, email, resume, forms & certificates, dashboard, roadmaps & mind maps, plus DSH plugin UI and embedded screens — and you can open existing front-end or server-rendered projects to restyle them.',
     'faq.q5': 'What code can it produce?',
     'faq.a5': 'React, Vue, Next.js, Flutter and plain HTML; mini programs to uni-app or native WeChat mini program; embedded screens to LVGL (C) or Qt Quick / QML. Every screen is then pixel-diffed against the design.',
     'faq.q6': 'npm is unreachable during install — now what?',
-    'faq.a6': 'DSH switches to a China mirror automatically. For Standalone 3.1, point npm to a mirror registry before running npx, or download <code>dsh-design-studio.tgz</code> from the GitHub Release.',
+    'faq.a6': 'DSH switches to a China mirror automatically. For Standalone 3.2, point npm to a mirror registry before running npx, or download <code>dsh-design-studio.tgz</code> from the GitHub Release.',
     'faq.q7': 'How do I update?',
-    'faq.a7': 'For Standalone 3.1, re-run <code>npx -y dsh-design-studio install &lt;host&gt;</code> to refresh the plugin/config and upgrade the daemon smoothly. From DSH 0.2.2 on, click “Update to …” on the Plugins page.',
+    'faq.a7': 'For Standalone 3.2, re-run <code>npx -y dsh-design-studio install &lt;host&gt;</code> to refresh the plugin/config and upgrade the daemon smoothly. From DSH 0.2.2 on, click “Update to …” on the Plugins page.',
 
     'footer.tag': 'Open-source AI design workbench for DSH and MCP agents.',
     'footer.notice': 'Sample designs shown are AI-generated',
@@ -280,18 +280,18 @@
   var HOSTS = {
     codex: {
       cmd: 'npx -y dsh-design-studio install codex',
-      zh: '直装 Codex 原生插件（右侧零地址栏面板，自动清理 3.0 旧条目），支持 --dry-run 预览。',
-      en: 'Installs the native Codex plugin (zero-address-bar side panel, auto-migrates from 3.0); add --dry-run to preview.'
+      zh: '装成 Codex 原生插件，画布开在右侧面板，没有地址栏。旧条目自动清理，可加 --dry-run 预览。',
+      en: 'Installs the native Codex plugin with the canvas in the side panel. Cleans up older entries; add --dry-run to preview.'
     },
     claude: {
       cmd: 'npx -y dsh-design-studio install claude',
-      zh: '支持 Claude Code 原生插件与 MCP + ui-design 技能一键接入；支持 --scope project 与 --dry-run。',
-      en: 'Installs the native Claude Code plugin / MCP server and ui-design skill; supports --scope project and --dry-run.'
+      zh: '接入 MCP 和 ui-design 技能，画布开在没有地址栏的独立窗口。支持 --scope project 与 --dry-run。',
+      en: 'Adds the MCP server and ui-design skill; the canvas opens in a separate window. Supports --scope project and --dry-run.'
     },
-    cursor: {
-      cmd: 'npx -y dsh-design-studio install cursor',
-      zh: '合并写入 Cursor mcp.json（保留已有服务）；支持 --scope project 与 --dry-run。',
-      en: 'Merges into Cursor mcp.json without overwriting existing servers; supports --scope project.'
+    grok: {
+      cmd: 'npx -y dsh-design-studio install grok',
+      zh: '桌面版（原 Cursor）和终端版都装成原生插件。桌面版的画布开在 Agent 窗口自己的面板里，终端版用独立窗口。',
+      en: 'Native plugin for the desktop app (formerly Cursor) and the TUI. Desktop opens the canvas in the Agents Window panel; the TUI uses a separate window.'
     },
     opencode: {
       cmd: 'npx -y dsh-design-studio install opencode',
@@ -310,8 +310,8 @@
     },
     antigravity: {
       cmd: 'npx -y dsh-design-studio install antigravity',
-      zh: '写入 ~/.gemini/config/（用户级）或 .agents/（--scope project），保留与 Codex 共用的项目技能。',
-      en: 'Writes ~/.gemini/config/ (user) or .agents/ (--scope project), preserving shared Codex project skills.'
+      zh: '装成 Antigravity 原生插件，画布开在侧边面板，再次打开会回到同一个标签页。命令行版用独立窗口。',
+      en: 'Installs the native Antigravity plugin with the canvas in the side panel; opening it again returns to the same tab. The CLI uses a separate window.'
     },
     generic: {
       cmd: 'npx -y dsh-design-studio install generic',
